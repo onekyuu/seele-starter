@@ -21,6 +21,11 @@ export interface LocaleConfig {
     welcome: string;
     cancel: string;
     success: string;
+    nextSteps?: string;
+  };
+  error: {
+    noName?: string;
+    projectNameSpaces?: string;
   };
 }
 
@@ -44,10 +49,17 @@ export const locales: Record<string, LocaleConfig> = {
       welcome: "🚀 Welcome to Seele CLI!",
       cancel: "Operation cancelled",
       success: "✔ Configuration collected! Preparing to generate:",
+      nextSteps: "Next steps:\n",
+    },
+    error: {
+      noName: "Project name cannot be empty",
+      projectNameSpaces: "Project name cannot contain spaces",
     },
   },
   zh: {
-    projectName: { message: "项目名称:" },
+    projectName: {
+      message: "项目名称:",
+    },
     framework: {
       message: "选择框架:",
       choices: {
@@ -65,6 +77,11 @@ export const locales: Record<string, LocaleConfig> = {
       welcome: "🚀 欢迎使用 Seele CLI！",
       cancel: "操作已取消",
       success: "✔ 配置收集完成！准备生成的配置如下：",
+      nextSteps: "下一步操作:\n",
+    },
+    error: {
+      noName: "项目名称不能为空",
+      projectNameSpaces: "项目名称不能包含空格",
     },
   },
   ja: {
@@ -86,6 +103,11 @@ export const locales: Record<string, LocaleConfig> = {
       welcome: "🚀 Seele CLIへようこそ！",
       cancel: "操作がキャンセルされました",
       success: "✔ 設定が完了しました！生成内容は以下の通りです：",
+      nextSteps: "次のステップ:\n",
+    },
+    error: {
+      noName: "プロジェクト名を入力してください",
+      projectNameSpaces: "プロジェクト名にスペースを含めることはできません",
     },
   },
 };
