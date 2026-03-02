@@ -1,0 +1,71 @@
+import type { LocaleConfig } from "../types";
+
+export const en: LocaleConfig = {
+  projectName: { message: "Project Name:" },
+  packageManager: { message: "Select Package Manager" },
+  useTS: { message: "Use TypeScript?" },
+  withInspector: {
+    message: "Add Click-to-Component Inspector?",
+    active: "Yes (Recommended)",
+    inactive: "No",
+  },
+  dataFetching: {
+    message: "Selecting a Data Request Solution",
+    tanstackQuery: {
+      label: "TanStack Query (Recommended)",
+      hint: "Full-featured, enterprise-grade, supporting complex scenarios.",
+    },
+    swr: {
+      label: "SWR",
+      hint: "Lightweight and concise, suitable for simple API scenarios.",
+    },
+    none: {
+      label: "Without (manual configuration)",
+    },
+  },
+  httpClient: {
+    message: "Select HTTP client",
+    fetch: {
+      label: "Fetch (Recommended)",
+      hint: "Browser build-in, zero extra size.",
+    },
+    axios: {
+      label: "Axios",
+      hint: "Powerful functionality, supports interceptors and progress monitoring.",
+    },
+  },
+  uiLibrary: {
+    message: "Select UI Library",
+    tailwindcss: {
+      label: "Tailwind CSS (Recommended)",
+      hint: "Utility-first CSS framework with extremely high customizability.",
+    },
+    antd: {
+      label: "Ant Design",
+      hint: "Enterprise-grade component library with a well-designed specification.",
+    },
+    materialUI: {
+      label: "Material-UI",
+      hint: "Google Material Design implementation with rich components.",
+    },
+    shadcn: {
+      label: "shadcn/ui",
+      hint: "Tailwind CSS component library based on Radix UI.",
+    },
+    none: {
+      label: "Without (manual configuration)",
+    },
+  },
+  messages: {
+    welcome: "🚀 Welcome to Seele CLI!",
+    cancel: "Operation cancelled",
+    success: "✔ Configuration collected! Preparing to generate:",
+    nextSteps: "Next steps:\n",
+    generating: "Generating project...",
+    finished: "Project generated!",
+  },
+  error: {
+    noName: "Project name cannot be empty",
+    projectNameSpaces: "Project name cannot contain spaces",
+  },
+};

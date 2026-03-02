@@ -1,0 +1,73 @@
+import type { LocaleConfig } from "../types";
+
+export const zh: LocaleConfig = {
+  projectName: {
+    message: "项目名称:",
+  },
+  packageManager: { message: "选择包管理器" },
+  useTS: { message: "使用 TypeScript?" },
+  withInspector: {
+    message: "是否预装点击跳转代码工具?",
+    active: "是 (推荐)",
+    inactive: "否",
+  },
+  dataFetching: {
+    message: "选择数据请求方案",
+    tanstackQuery: {
+      label: "TanStack Query (推荐)",
+      hint: "完整功能，企业级，支持复杂场景",
+    },
+    swr: {
+      label: "SWR",
+      hint: "轻量简洁，适合简单 API 场景",
+    },
+    none: {
+      label: "不使用（手动配置）",
+    },
+  },
+  httpClient: {
+    message: "选择 HTTP 客户端",
+    fetch: {
+      label: "Fetch (推荐)",
+      hint: "浏览器内置，零额外体积",
+    },
+    axios: {
+      label: "Axios",
+      hint: "功能强大，支持拦截器和进度监控",
+    },
+  },
+  uiLibrary: {
+    message: "选择 UI 库",
+    tailwindcss: {
+      label: "Tailwind CSS (推荐)",
+      hint: "实用优先的 CSS 框架，极高的定制性",
+    },
+    antd: {
+      label: "Ant Design",
+      hint: "企业级组件库，设计规范完善",
+    },
+    materialUI: {
+      label: "Material-UI",
+      hint: "Google Material Design 实现，组件丰富",
+    },
+    shadcn: {
+      label: "shadcn/ui",
+      hint: "基于 Radix UI 的 Tailwind CSS 组件库",
+    },
+    none: {
+      label: "不使用（手动配置）",
+    },
+  },
+  messages: {
+    welcome: "🚀 欢迎使用 Seele CLI！",
+    cancel: "操作已取消",
+    success: "✔ 配置收集完成！准备生成的配置如下：",
+    nextSteps: "下一步操作:\n",
+    generating: "正在生成项目...",
+    finished: "项目生成完成！",
+  },
+  error: {
+    noName: "项目名称不能为空",
+    projectNameSpaces: "项目名称不能包含空格",
+  },
+};
