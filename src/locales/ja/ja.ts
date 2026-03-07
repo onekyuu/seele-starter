@@ -2,6 +2,15 @@ import type { LocaleConfig } from "../types";
 
 export const ja: LocaleConfig = {
   projectName: { message: "プロジェクト名:" },
+  buildTool: {
+    message: "ビルドツールを選択",
+    vite: {
+      hint: "超高速なビルド、モダンな開発体験",
+    },
+    nextjs: {
+      hint: "Reactのフルスタックフレームワーク、組み込みのSSRとAPIルーティング",
+    },
+  },
   packageManager: { message: "パッケージマネージャーを選択" },
   useTS: { message: "TypeScriptを使用しますか?" },
   withInspector: {

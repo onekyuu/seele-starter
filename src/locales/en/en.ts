@@ -2,6 +2,15 @@ import type { LocaleConfig } from "../types";
 
 export const en: LocaleConfig = {
   projectName: { message: "Project Name:" },
+  buildTool: {
+    message: "Select Build Tool",
+    vite: {
+      hint: "Blazing fast build, modern development experience",
+    },
+    nextjs: {
+      hint: "Full-stack React framework with built-in SSR and API routing",
+    },
+  },
   packageManager: { message: "Select Package Manager" },
   useTS: { message: "Use TypeScript?" },
   withInspector: {

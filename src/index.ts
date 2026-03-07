@@ -4,6 +4,7 @@ import color from "picocolors";
 import { generate } from "./generator";
 import { locales } from "./locales";
 import {
+  BuildToolOption,
   DataFetchingOption,
   HttpClientOption,
   LocaleConfig,
@@ -27,7 +28,7 @@ async function init() {
   }
   const t: LocaleConfig = locales[lang as keyof typeof locales];
 
-  const project = await p.group(
+  const basic = await p.group(
     {
       name: () =>
         p.text({
@@ -38,6 +39,23 @@ async function init() {
             if (!value) return t.error.noName;
             if (value.includes(" ")) return t.error.projectNameSpaces;
           },
+        }),
+      buildTool: () =>
+        p.select({
+          message: t.buildTool.message,
+          options: [
+            {
+              value: BuildToolOption.Vite,
+              label: "Vite",
+              hint: t.buildTool.vite.hint,
+            },
+            {
+              value: BuildToolOption.NextJS,
+              label: "Next.js",
+              hint: t.buildTool.nextjs.hint,
+            },
+          ],
+          initialValue: BuildToolOption.Vite,
         }),
       packageManager: () =>
         p.select({
@@ -62,35 +80,6 @@ async function init() {
           message: t.useTS.message,
           initialValue: true,
         }),
-      withInspector: () =>
-        p.confirm({
-          message: t.withInspector.message,
-          initialValue: true,
-          active: t.withInspector.active,
-          inactive: t.withInspector.inactive,
-        }),
-      dataFetching: () =>
-        p.select({
-          message: t.dataFetching.message,
-          options: [
-            {
-              value: DataFetchingOption.TanstackQuery,
-              label: t.dataFetching.tanstackQuery.label,
-              hint: t.dataFetching.tanstackQuery.hint,
-            },
-            {
-              value: DataFetchingOption.SWR,
-              label: t.dataFetching.swr.label,
-              hint: t.dataFetching.swr.hint,
-            },
-            {
-              value: DataFetchingOption.None,
-              label: t.dataFetching.none.label,
-              hint: t.dataFetching.none.hint,
-            },
-          ],
-          initialValue: DataFetchingOption.TanstackQuery,
-        }),
     },
     {
       onCancel: () => {
@@ -100,89 +89,115 @@ async function init() {
     },
   );
 
-  let httpClient = HttpClientOption.Fetch;
-  if (project.dataFetching !== "none") {
-    const httpClientResult = await p.select({
-      message: t.httpClient.message,
-      options: [
-        {
-          value: HttpClientOption.Fetch,
-          label: t.httpClient.fetch.label,
-          hint: t.httpClient.fetch.hint,
-        },
-        {
-          value: HttpClientOption.Axios,
-          label: t.httpClient.axios.label,
-          hint: t.httpClient.axios.hint,
-        },
-      ],
-      initialValue: HttpClientOption.Fetch,
-    });
+  const data = (await p.group({
+    dataFetching: () =>
+      p.select({
+        message: t.dataFetching.message,
+        options: [
+          {
+            value: DataFetchingOption.TanstackQuery,
+            label: t.dataFetching.tanstackQuery.label,
+            hint: t.dataFetching.tanstackQuery.hint,
+          },
+          {
+            value: DataFetchingOption.SWR,
+            label: t.dataFetching.swr.label,
+            hint: t.dataFetching.swr.hint,
+          },
+          {
+            value: DataFetchingOption.None,
+            label: t.dataFetching.none.label,
+            hint: t.dataFetching.none.hint,
+          },
+        ],
+        initialValue: DataFetchingOption.TanstackQuery,
+      }),
+    httpClient: ({ results }) =>
+      results.dataFetching !== DataFetchingOption.None
+        ? p.select({
+            message: t.httpClient.message,
+            options: [
+              {
+                value: HttpClientOption.Fetch,
+                label: t.httpClient.fetch.label,
+                hint: t.httpClient.fetch.hint,
+              },
+              {
+                value: HttpClientOption.Axios,
+                label: t.httpClient.axios.label,
+                hint: t.httpClient.axios.hint,
+              },
+            ],
+            initialValue: HttpClientOption.Fetch,
+          })
+        : Promise.resolve(HttpClientOption.Fetch),
+  })) as { dataFetching: DataFetchingOption; httpClient: HttpClientOption };
 
-    if (p.isCancel(httpClientResult)) {
+  const ui = await p.group({
+    uiLibrary: () =>
+      p.select({
+        message: t.uiLibrary.message,
+        options: [
+          {
+            value: UILibraryOption.TailwindCSS,
+            label: t.uiLibrary.tailwindcss.label,
+            hint: t.uiLibrary.tailwindcss.hint,
+          },
+          {
+            value: UILibraryOption.AntD,
+            label: t.uiLibrary.antd.label,
+            hint: t.uiLibrary.antd.hint,
+          },
+          {
+            value: UILibraryOption.MaterialUI,
+            label: t.uiLibrary.materialUI.label,
+            hint: t.uiLibrary.materialUI.hint,
+          },
+          {
+            value: UILibraryOption.Shadcn,
+            label: t.uiLibrary.shadcn.label,
+            hint: t.uiLibrary.shadcn.hint,
+          },
+          {
+            value: UILibraryOption.None,
+            label: t.uiLibrary.none.label,
+            hint: t.uiLibrary.none.hint,
+          },
+        ],
+        initialValue: UILibraryOption.TailwindCSS,
+      }),
+  });
+  let withInspector = false;
+  if (basic.buildTool === "vite") {
+    const result = await p.confirm({
+      message: t.withInspector.message,
+      initialValue: true,
+      active: t.withInspector.active,
+      inactive: t.withInspector.inactive,
+    });
+    if (p.isCancel(result)) {
       p.cancel(t.messages.cancel);
       process.exit(0);
     }
-
-    httpClient = httpClientResult;
+    withInspector = result;
   }
-
-  const uiLibraryResult = await p.select({
-    message: t.uiLibrary.message,
-    options: [
-      {
-        value: UILibraryOption.TailwindCSS,
-        label: t.uiLibrary.tailwindcss.label,
-        hint: t.uiLibrary.tailwindcss.hint,
-      },
-      {
-        value: UILibraryOption.AntD,
-        label: t.uiLibrary.antd.label,
-        hint: t.uiLibrary.antd.hint,
-      },
-      {
-        value: UILibraryOption.MaterialUI,
-        label: t.uiLibrary.materialUI.label,
-        hint: t.uiLibrary.materialUI.hint,
-      },
-      {
-        value: UILibraryOption.Shadcn,
-        label: t.uiLibrary.shadcn.label,
-        hint: t.uiLibrary.shadcn.hint,
-      },
-      {
-        value: UILibraryOption.None,
-        label: t.uiLibrary.none.label,
-        hint: t.uiLibrary.none.hint,
-      },
-    ],
-    initialValue: UILibraryOption.TailwindCSS,
-  });
-
-  if (p.isCancel(uiLibraryResult)) {
-    p.cancel(t.messages.cancel);
-    process.exit(0);
-  }
-
-  const uiLibrary = uiLibraryResult;
-
   const s = p.spinner();
   s.start(t.messages.generating || "Generating project...");
 
-  // await generate({
-  //   projectName: project.name,
-  //   packageManager: project.packageManager,
-  //   useTS: project.useTS,
-  //   withInspector: project.withInspector,
-  //   dataFetching: project.dataFetching,
-  //   httpClient,
-  //   uiLibrary,
-  // });
+  await generate({
+    projectName: basic.name,
+    buildTool: basic.buildTool,
+    packageManager: basic.packageManager,
+    useTS: basic.useTS,
+    withInspector: withInspector,
+    ...data,
+    ...ui,
+  });
   s.stop(t.messages.finished || "Project generated!");
-  const nextSteps = `cd ${project.name}\n${project.packageManager} install\n${project.packageManager} run dev`;
+  const nextSteps = `cd ${basic.name}\n${basic.packageManager} install\n${basic.packageManager} run dev`;
   p.note(nextSteps, t.messages.nextSteps || "Next steps");
   p.outro(color.green(t.messages.success));
-  console.log({ ...project, httpClient, uiLibrary });
+  console.log({ ...basic, ...data, ...ui, withInspector });
 }
 
 init().catch(console.error);

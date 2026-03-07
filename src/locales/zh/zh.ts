@@ -4,6 +4,15 @@ export const zh: LocaleConfig = {
   projectName: {
     message: "项目名称:",
   },
+  buildTool: {
+    message: "选择构建工具",
+    vite: {
+      hint: "极速构建，现代化开发体验",
+    },
+    nextjs: {
+      hint: "React 全栈框架，内置 SSR 和 API 路由",
+    },
+  },
   packageManager: { message: "选择包管理器" },
   useTS: { message: "使用 TypeScript?" },
   withInspector: {

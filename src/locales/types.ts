@@ -2,6 +2,15 @@ export interface LocaleConfig {
   projectName: {
     message: string;
   };
+  buildTool: {
+    message: string;
+    vite: {
+      hint: string;
+    };
+    nextjs: {
+      hint: string;
+    };
+  };
   packageManager: {
     message: string;
   };
@@ -57,6 +66,10 @@ interface SelectOption {
   hint?: string;
 }
 
+export enum BuildToolOption {
+  Vite = "vite",
+  NextJS = "nextjs",
+}
 export enum PackageManagerOption {
   NPM = "npm",
   Yarn = "yarn",
