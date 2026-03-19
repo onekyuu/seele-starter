@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "antd": "^5.14.0",
+    "dayjs": "^1.11.10",
+    "@ant-design/nextjs-registry": "^1.0.0"
+  }
+}
