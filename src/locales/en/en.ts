@@ -65,10 +65,16 @@ export const en: LocaleConfig = {
       label: "Without (manual configuration)",
     },
   },
+  installDeps: {
+    message: "Install dependencies after generation?",
+    installing: "Installing dependencies...",
+    installed: "Dependencies installed!",
+    failed: "Failed to install dependencies. Please try installing manually.",
+  },
   messages: {
     welcome: "🚀 Welcome to Seele CLI!",
     cancel: "Operation cancelled",
-    success: "✔ Configuration collected! Preparing to generate:",
+    success: "√ Configuration collected! Preparing to generate:",
     nextSteps: "Next steps:\n",
     generating: "Generating project...",
     finished: "Project generated!",

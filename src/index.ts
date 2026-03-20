@@ -11,6 +11,25 @@ import {
   PackageManagerOption,
   UILibraryOption,
 } from "./locales/types";
+import { spawn } from "node:child_process";
+import path from "node:path";
+
+function runInstall(packageManager: string, cwd: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(packageManager, ["install"], {
+      cwd,
+      stdio: "inherit", // 将子进程输出直接透传到当前终端
+      shell: process.platform === "win32", // Windows 需要 shell 模式
+    });
+    proc.on("close", (code) => {
+      if (code === 0) resolve();
+      else
+        reject(new Error(`${packageManager} install exited with code ${code}`));
+    });
+    proc.on("error", reject);
+  });
+}
+
 async function init() {
   console.clear();
   p.intro(color.bgCyan(color.black(" Seele Starter")));
@@ -181,6 +200,17 @@ async function init() {
     }
     withInspector = result;
   }
+
+  const installDepsResult = await p.confirm({
+    message: t.installDeps.message,
+    initialValue: true,
+  });
+  if (p.isCancel(installDepsResult)) {
+    p.cancel(t.messages.cancel);
+    process.exit(0);
+  }
+  const shouldInstallDeps = installDepsResult;
+
   const s = p.spinner();
   s.start(t.messages.generating || "Generating project...");
 
@@ -194,9 +224,26 @@ async function init() {
     ...ui,
   });
   s.stop(t.messages.finished || "Project generated!");
-  const nextSteps = `cd ${basic.name}\n${basic.packageManager} install\n${basic.packageManager} run dev`;
-  p.note(nextSteps, t.messages.nextSteps || "Next steps");
-  p.outro(color.green(t.messages.success));
+
+  const projectDir = path.resolve(process.cwd(), basic.name);
+  if (shouldInstallDeps) {
+    const installSpinner = p.spinner();
+    installSpinner.start(t.installDeps.installing);
+    try {
+      await runInstall(basic.packageManager, projectDir);
+      installSpinner.stop(t.installDeps.installed);
+      const nextSteps = `cd ${basic.name}\n${basic.packageManager} run dev`;
+      p.note(nextSteps, t.messages.nextSteps || "Next steps");
+    } catch (error) {
+      installSpinner.stop(t.installDeps.failed);
+      p.log.warn(`${basic.packageManager} install`);
+      const nextSteps = `cd ${basic.name}\n${basic.packageManager} install\n${basic.packageManager} run dev`;
+      p.note(nextSteps, t.messages.nextSteps || "Next steps");
+    }
+  } else {
+    const nextSteps = `cd ${basic.name}\n${basic.packageManager} install\n${basic.packageManager} run dev`;
+    p.note(nextSteps, t.messages.nextSteps || "Next steps");
+  }
   console.log({ ...basic, ...data, ...ui, withInspector });
 }
 

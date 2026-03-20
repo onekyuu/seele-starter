@@ -67,10 +67,16 @@ export const zh: LocaleConfig = {
       label: "不使用（手动配置）",
     },
   },
+  installDeps: {
+    message: "是否自动安装依赖?",
+    installing: "正在安装依赖...",
+    installed: "依赖安装完成！",
+    failed: "依赖安装失败，请尝试手动安装。",
+  },
   messages: {
     welcome: "🚀 欢迎使用 Seele CLI！",
     cancel: "操作已取消",
-    success: "✔ 配置收集完成！准备生成的配置如下：",
+    success: "√ 配置收集完成！准备生成的配置如下：",
     nextSteps: "下一步操作:\n",
     generating: "正在生成项目...",
     finished: "项目生成完成！",

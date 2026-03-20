@@ -65,10 +65,17 @@ export const ja: LocaleConfig = {
       label: "（手動設定）を使用しない",
     },
   },
+  installDeps: {
+    message: "依存関係をインストールしますか?",
+    installing: "依存関係をインストールしています...",
+    installed: "依存関係のインストールが完了しました！",
+    failed:
+      "依存関係のインストールに失敗しました。手動でインストールしてください。",
+  },
   messages: {
     welcome: "🚀 Seele CLIへようこそ！",
     cancel: "操作がキャンセルされました",
-    success: "✔ 設定が完了しました！生成内容は以下の通りです：",
+    success: "√ 設定が完了しました！生成内容は以下の通りです：",
     nextSteps: "次のステップ:\n",
     generating: "プロジェクトを生成しています...",
     finished: "プロジェクトの生成が完了しました！",
