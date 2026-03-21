@@ -7,10 +7,10 @@ import {
   BuildToolOption,
   DataFetchingOption,
   HttpClientOption,
-  LocaleConfig,
   PackageManagerOption,
   UILibraryOption,
-} from "./locales/types";
+} from "./types";
+import { LocaleConfig } from "./locales/types";
 import { spawn } from "node:child_process";
 import path from "node:path";
 

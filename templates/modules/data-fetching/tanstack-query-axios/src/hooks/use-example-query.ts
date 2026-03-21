@@ -9,7 +9,6 @@ interface Post {
   userId: number;
 }
 
-// 查询
 export function usePosts() {
   return useQuery<Post[], HttpError>({
     queryKey: ["posts"],
@@ -25,7 +24,6 @@ export function usePost(id: number) {
   });
 }
 
-// 变更（展示 mutation + 乐观更新模式）
 export function useCreatePost() {
   const qc = useQueryClient();
   return useMutation<Post, HttpError, Omit<Post, "id">>({

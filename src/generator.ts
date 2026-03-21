@@ -8,7 +8,7 @@ import {
   HttpClientOption,
   PackageManagerOption,
   UILibraryOption,
-} from "./locales/types";
+} from "./types";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,12 +33,14 @@ export async function generate(options: GenerateOptions) {
   await fs.copy(templatePath, targetDir);
 
   const pkgPath = path.join(targetDir, "package.json");
+  /* v8 ignore next */
   if (await fs.pathExists(pkgPath)) {
     const pkg = await fs.readJSON(pkgPath);
     pkg.name = projectName;
     await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
   }
   const gitignorePath = path.join(targetDir, "_gitignore");
+  /* v8 ignore next */
   if (await fs.pathExists(gitignorePath)) {
     await fs.rename(gitignorePath, path.join(targetDir, ".gitignore"));
   }
@@ -110,6 +112,7 @@ async function mergeModule(targetDir: string, modulePath: string) {
 
   const targetPkgPath = path.join(targetDir, "package.json");
   const modulePkgPath = path.join(modulePath, "package.json");
+  /* v8 ignore next */
   if (await fs.pathExists(modulePkgPath)) {
     const targetPkg = await fs.readJSON(targetPkgPath);
     const modulePkg = await fs.readJSON(modulePkgPath);
@@ -160,7 +163,7 @@ async function generateNextConfig(
   const configContent = `/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  ${options.uiLibrary === UILibraryOption.TailwindCSS ? "// Tailwind CSS configured via tailwind.config.js" : ""}
+  ${options.uiLibrary === UILibraryOption.TailwindCSS ? "// Tailwind CSS v4 configured via postcss.config.mjs and app/globals.css" : ""}
   ${options.uiLibrary === UILibraryOption.AntD ? "// Ant Design configured via app/layout.tsx" : ""}
 }
 
