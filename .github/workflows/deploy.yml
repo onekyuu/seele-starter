@@ -47,8 +47,8 @@ jobs:
       - name: Check if version changed
         id: version_check
         run: |
-          prev=$(git show HEAD~1:package.json 2>/dev/null | node -e "process.stdin.resume();let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>console.log(JSON.parse(d).version))" 2>/dev/null || echo "none")
-          curr=$(node -e "console.log(require('./package.json').version)")
+          prev=$(git show HEAD~1:package.json 2>/dev/null | jq -r '.version' 2>/dev/null || echo "none")
+          curr=$(jq -r '.version' package.json)
           echo "prev=$prev, curr=$curr"
           if [ "$prev" = "$curr" ]; then
             echo "changed=false" >> $GITHUB_OUTPUT
