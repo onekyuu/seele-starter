@@ -2,6 +2,8 @@
 
 **English | [中文](docs/README.zh.md) | [日本語](docs/README.ja.md)**
 
+![demo](./assets/demo.gif)
+
 ---
 
 An interactive React project scaffold CLI supporting Vite / Next.js with on-demand UI library and data fetching combinations.

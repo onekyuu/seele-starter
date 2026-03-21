@@ -25,6 +25,12 @@ export interface LocaleConfig {
   dataFetching: DataFetching;
   httpClient: HttpClient;
   uiLibrary: UILibrary;
+  overwrite: {
+    message: string;
+    overwrite: string;
+    merge: string;
+    cancel: string;
+  };
   installDeps: {
     message: string;
     installing: string;

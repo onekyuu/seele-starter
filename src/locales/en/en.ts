@@ -65,6 +65,12 @@ export const en: LocaleConfig = {
       label: "Without (manual configuration)",
     },
   },
+  overwrite: {
+    message: "Target directory is not empty. How do you want to proceed?",
+    overwrite: "Overwrite",
+    merge: "Merge",
+    cancel: "Cancel",
+  },
   installDeps: {
     message: "Install dependencies after generation?",
     installing: "Installing dependencies...",

@@ -7,19 +7,21 @@ import {
   BuildToolOption,
   DataFetchingOption,
   HttpClientOption,
+  OverwriteOption,
   PackageManagerOption,
   UILibraryOption,
 } from "./types";
 import { LocaleConfig } from "./locales/types";
 import { spawn } from "node:child_process";
 import path from "node:path";
+import fs from "fs-extra";
 
 function runInstall(packageManager: string, cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const proc = spawn(packageManager, ["install"], {
       cwd,
-      stdio: "inherit", // 将子进程输出直接透传到当前终端
-      shell: process.platform === "win32", // Windows 需要 shell 模式
+      stdio: "inherit",
+      shell: process.platform === "win32",
     });
     proc.on("close", (code) => {
       if (code === 0) resolve();
@@ -211,6 +213,25 @@ async function init() {
   }
   const shouldInstallDeps = installDepsResult;
 
+  const targetDir = path.resolve(process.cwd(), basic.name);
+  if (await fs.pathExists(targetDir)) {
+    const overwriteResult = await p.select({
+      message: t.overwrite.message,
+      options: [
+        { value: OverwriteOption.Overwrite, label: t.overwrite.overwrite },
+        { value: OverwriteOption.Merge, label: t.overwrite.merge },
+        { value: OverwriteOption.Cancel, label: t.overwrite.cancel },
+      ],
+    });
+    if (p.isCancel(overwriteResult) || overwriteResult === OverwriteOption.Cancel) {
+      p.cancel(t.messages.cancel);
+      process.exit(0);
+    }
+    if (overwriteResult === OverwriteOption.Overwrite) {
+      await fs.remove(targetDir);
+    }
+  }
+
   const s = p.spinner();
   s.start(t.messages.generating || "Generating project...");
 
@@ -244,7 +265,6 @@ async function init() {
     const nextSteps = `cd ${basic.name}\n${basic.packageManager} install\n${basic.packageManager} run dev`;
     p.note(nextSteps, t.messages.nextSteps || "Next steps");
   }
-  console.log({ ...basic, ...data, ...ui, withInspector });
 }
 
 init().catch(console.error);

@@ -65,6 +65,12 @@ export const ja: LocaleConfig = {
       label: "（手動設定）を使用しない",
     },
   },
+  overwrite: {
+    message: "既に同名のプロジェクトが存在します。どうしますか？",
+    overwrite: "上書きする",
+    merge: "マージする",
+    cancel: "キャンセル",
+  },
   installDeps: {
     message: "依存関係をインストールしますか?",
     installing: "依存関係をインストールしています...",

@@ -26,3 +26,9 @@ export enum UILibraryOption {
   Shadcn = "shadcn",
   None = "none",
 }
+
+export enum OverwriteOption {
+  Overwrite = "overwrite",
+  Merge = "merge",
+  Cancel = "cancel",
+}

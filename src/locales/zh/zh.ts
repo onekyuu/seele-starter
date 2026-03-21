@@ -67,6 +67,12 @@ export const zh: LocaleConfig = {
       label: "不使用（手动配置）",
     },
   },
+  overwrite: {
+    message: "目标目录已存在，如何处理?",
+    overwrite: "覆盖",
+    merge: "合并",
+    cancel: "取消",
+  },
   installDeps: {
     message: "是否自动安装依赖?",
     installing: "正在安装依赖...",
