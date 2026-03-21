@@ -34,5 +34,5 @@ yarn-error.log*
 *.tsbuildinfo
 
 # tools
-/.sisyphus/*
+/.sisyphus
 templates/**/*.md
