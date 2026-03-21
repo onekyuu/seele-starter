@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "bin": {
-    "seele-starter": "./dist/index.js"
+    "seele-starter": "dist/index.js"
   },
   "files": [
     "dist"
