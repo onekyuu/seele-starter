@@ -34,12 +34,14 @@ yarn dlx seele-starter
 | TypeScript | Use TypeScript? | Yes / No | Yes |
 | データリクエスト | Selecting a Data Request Solution | TanStack Query / SWR / なし | TanStack Query |
 | HTTP クライアント | Select HTTP client | Fetch / Axios | Fetch |
-| UI ライブラリ | Select UI Library | Tailwind CSS / Ant Design / Material-UI / shadcn/ui / なし | Tailwind CSS |
+| CSS スキーム | Select CSS Solution | Tailwind CSS / Sass / Less / ネイティブ CSS | Tailwind CSS |
+| UI ライブラリ | Select UI Library | Ant Design / Material-UI / shadcn/ui / なし | なし |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes（Vite のみ）|
 | 依存関係のインストール | Install dependencies after generation? | Yes / No | Yes |
 
 > **Inspector** は Vite を選択した場合のみ表示されます。Next.js はこの機能をサポートしていません。  
-> **HTTP クライアント** はデータリクエスト方式が「なし」以外の場合のみ表示されます。
+> **HTTP クライアント** はデータリクエスト方式が「なし」以外の場合のみ表示されます。  
+> **shadcn/ui** は CSS スキームに Tailwind CSS を選択する必要があります。
 
 ## サポートされている技術の組み合わせ
 
@@ -50,20 +52,28 @@ yarn dlx seele-starter
 | Vite | ✅ | ✅ |
 | Next.js | ✅ | ✅ |
 
+### CSS スキーム
+
+| CSS スキーム | Vite | Next.js |
+|------------|------|---------|
+| Tailwind CSS | ✅ | ✅ |
+| Sass | ✅ | ✅ |
+| Less | ✅ | ✅ |
+| ネイティブ CSS | ✅ | ✅ |
+
 ### UI ライブラリ
 
-| UI ライブラリ | Vite | Next.js |
-|-------------|------|---------|
-| Tailwind CSS | ✅ | ✅ |
-| Ant Design | ✅ | ✅ |
-| Material-UI | ✅ | — |
-| shadcn/ui | ✅ | — |
-| なし | ✅ | ✅ |
+| UI ライブラリ | Vite | Next.js | 条件 |
+|-------------|------|---------|------|
+| Ant Design | ✅ | ✅ | — |
+| Material-UI | ✅ | ✅ | — |
+| shadcn/ui | ✅ | ✅ | Tailwind CSS |
+| なし | ✅ | ✅ | — |
 
 ### データリクエスト
 
 | 方式 | HTTP クライアント | Vite | Next.js |
 |-----|----------------|------|---------|
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
-| SWR | Fetch | ✅ | — |
+| SWR | Fetch | ✅ | ✅ |
 | なし | — | ✅ | ✅ |

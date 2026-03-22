@@ -1,8 +1,8 @@
-
 export enum BuildToolOption {
   Vite = "vite",
   NextJS = "nextjs",
 }
+
 export enum PackageManagerOption {
   NPM = "npm",
   Yarn = "yarn",
@@ -14,13 +14,20 @@ export enum DataFetchingOption {
   SWR = "swr",
   None = "none",
 }
+
 export enum HttpClientOption {
   Fetch = "fetch",
   Axios = "axios",
 }
 
-export enum UILibraryOption {
+export enum CSSOption {
   TailwindCSS = "tailwindcss",
+  Sass = "sass",
+  Less = "less",
+  None = "none",
+}
+
+export enum UILibraryOption {
   AntD = "antd",
   MaterialUI = "mui",
   Shadcn = "shadcn",

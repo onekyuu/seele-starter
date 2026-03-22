@@ -4,9 +4,10 @@ import path from "node:path";
 export async function mergeModule(
   targetDir: string,
   modulePath: string,
+  overwrite = false,
 ): Promise<void> {
   await fs.copy(modulePath, targetDir, {
-    overwrite: false,
+    overwrite,
     filter: (src) => !src.endsWith("package.json"),
   });
 

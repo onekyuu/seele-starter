@@ -36,12 +36,14 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | TypeScript | Use TypeScript? | Yes / No | Yes |
 | Data fetching | Selecting a Data Request Solution | TanStack Query / SWR / None | TanStack Query |
 | HTTP client | Select HTTP client | Fetch / Axios | Fetch |
-| UI library | Select UI Library | Tailwind CSS / Ant Design / Material-UI / shadcn/ui / None | Tailwind CSS |
+| CSS solution | Select CSS Solution | Tailwind CSS / Sass / Less / Plain CSS | Tailwind CSS |
+| UI library | Select UI Library | Ant Design / Material-UI / shadcn/ui / None | None |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes (Vite only) |
 | Install deps | Install dependencies after generation? | Yes / No | Yes |
 
 > **Inspector** is only available for Vite. Next.js does not support this feature.  
-> **HTTP client** is only shown when a data fetching solution other than "None" is selected.
+> **HTTP client** is only shown when a data fetching solution other than "None" is selected.  
+> **shadcn/ui** requires Tailwind CSS to be selected as the CSS solution.
 
 ## Supported Combinations
 
@@ -52,20 +54,28 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | Vite | ✅ | ✅ |
 | Next.js | ✅ | ✅ |
 
+### CSS Solution
+
+| CSS Solution | Vite | Next.js |
+|-------------|------|---------|
+| Tailwind CSS | ✅ | ✅ |
+| Sass | ✅ | ✅ |
+| Less | ✅ | ✅ |
+| Plain CSS | ✅ | ✅ |
+
 ### UI Library
 
-| UI Library | Vite | Next.js |
-|-----------|------|---------|
-| Tailwind CSS | ✅ | ✅ |
-| Ant Design | ✅ | ✅ |
-| Material-UI | ✅ | — |
-| shadcn/ui | ✅ | — |
-| None | ✅ | ✅ |
+| UI Library | Vite | Next.js | Requires |
+|-----------|------|---------|---------|
+| Ant Design | ✅ | ✅ | — |
+| Material-UI | ✅ | ✅ | — |
+| shadcn/ui | ✅ | ✅ | Tailwind CSS |
+| None | ✅ | ✅ | — |
 
 ### Data Fetching
 
 | Solution | HTTP Client | Vite | Next.js |
 |---------|------------|------|---------|
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
-| SWR | Fetch | ✅ | — |
+| SWR | Fetch | ✅ | ✅ |
 | None | — | ✅ | ✅ |

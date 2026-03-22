@@ -2,16 +2,23 @@ import type { LocaleConfig } from "../types";
 
 export const zh: LocaleConfig = {
   config: {
-    templatePathNotExist: (value, type) => `自定义模板 "${value}"（${type}）路径不存在`,
-    parseError: (configPath) => `配置文件解析失败（JSON 格式错误）：\n  ${configPath}\n  使用内置默认配置。`,
-    invalidFormat: (configPath, issues) => `配置文件格式不正确：\n  ${configPath}\n${issues}\n  使用内置默认配置。`,
+    templatePathNotExist: (value, type) =>
+      `自定义模板 "${value}"（${type}）路径不存在`,
+    parseError: (configPath) =>
+      `配置文件解析失败（JSON 格式错误）：\n  ${configPath}\n  使用内置默认配置。`,
+    invalidFormat: (configPath, issues) =>
+      `配置文件格式不正确：\n  ${configPath}\n${issues}\n  使用内置默认配置。`,
   },
   generator: {
     inspectorNotSupported: "Inspector 不支持 Next.js，已跳过。",
-    templateNotFound: (type, value) => `未找到模板：${type} "${value}"（不在内置模板或自定义模板中）。`,
-    depConflict: (pkg, from, to) => `依赖版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
-    devDepConflict: (pkg, from, to) => `devDependency 版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
-    scriptConflict: (script, existing) => `script "${script}" 已存在，保留现有值 "${existing}"。`,
+    templateNotFound: (type, value) =>
+      `未找到模板：${type} "${value}"（不在内置模板或自定义模板中）。`,
+    depConflict: (pkg, from, to) =>
+      `依赖版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
+    devDepConflict: (pkg, from, to) =>
+      `devDependency 版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
+    scriptConflict: (script, existing) =>
+      `script "${script}" 已存在，保留现有值 "${existing}"。`,
   },
   projectName: {
     message: "项目名称:",
@@ -57,12 +64,21 @@ export const zh: LocaleConfig = {
       hint: "功能强大，支持拦截器和进度监控",
     },
   },
+  css: {
+    message: "选择 CSS 方案",
+    tailwindcss: {
+      label: "Tailwind CSS",
+      hint: "原子化 CSS，v4 零配置",
+    },
+    sass: { label: "Sass", hint: "CSS 预处理器，支持变量与嵌套" },
+    less: { label: "Less", hint: "CSS 预处理器，Ant Design 主题推荐" },
+    none: { label: "原生 CSS", hint: "无额外依赖，CSS Custom Properties" },
+    shadcnRequiresTailwind: "shadcn/ui 要求 Tailwind CSS",
+    tailwindEmotionConflict: (uiLib) =>
+      `${uiLib} 使用 CSS-in-JS（Emotion），与 Tailwind preflight 可能产生样式优先级冲突，建议在 ${uiLib} 文档中查阅共存配置。`,
+  },
   uiLibrary: {
     message: "选择 UI 库",
-    tailwindcss: {
-      label: "Tailwind CSS (推荐)",
-      hint: "实用优先的 CSS 框架，极高的定制性",
-    },
     antd: {
       label: "Ant Design",
       hint: "企业级组件库，设计规范完善",

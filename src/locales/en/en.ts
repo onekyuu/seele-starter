@@ -55,12 +55,21 @@ export const en: LocaleConfig = {
       hint: "Powerful functionality, supports interceptors and progress monitoring.",
     },
   },
+  css: {
+    message: "Select CSS Solution",
+    tailwindcss: {
+      label: "Tailwind CSS",
+      hint: "Atomic CSS, v4 Zero Configuration",
+    },
+    sass: { label: "Sass", hint: "CSS preprocessor with variables and nesting" },
+    less: { label: "Less", hint: "CSS preprocessor, recommended for Ant Design theming" },
+    none: { label: "Plain CSS", hint: "No extra dependencies, CSS Custom Properties" },
+    shadcnRequiresTailwind: "shadcn/ui requires Tailwind CSS",
+    tailwindEmotionConflict: (uiLib) =>
+      `${uiLib} uses CSS-in-JS (Emotion), which may conflict with Tailwind's preflight styles. Check the ${uiLib} docs for co-existence configuration.`,
+  },
   uiLibrary: {
     message: "Select UI Library",
-    tailwindcss: {
-      label: "Tailwind CSS (Recommended)",
-      hint: "Utility-first CSS framework with extremely high customizability.",
-    },
     antd: {
       label: "Ant Design",
       hint: "Enterprise-grade component library with a well-designed specification.",

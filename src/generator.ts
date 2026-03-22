@@ -3,6 +3,7 @@ import os from "os";
 import path from "node:path";
 import {
   BuildToolOption,
+  CSSOption,
   DataFetchingOption,
   UILibraryOption,
   PackageManagerOption,
@@ -24,6 +25,7 @@ export interface GenerateOptions {
   withInspector: boolean;
   dataFetching: DataFetchingOption;
   httpClient: HttpClientOption | string;
+  cssOption: CSSOption;
   uiLibrary: UILibraryOption | string;
   addons: string[];
   userConfig: UserConfig;
@@ -35,31 +37,43 @@ export async function generate(options: GenerateOptions) {
   const targetDir = path.resolve(process.cwd(), projectName);
   const templatePath = await buildFromModules(options, t);
 
-  await fs.ensureDir(targetDir);
-  await fs.copy(templatePath, targetDir);
+  try {
+    await fs.ensureDir(targetDir);
+    await fs.copy(templatePath, targetDir);
 
-  const pkgPath = path.join(targetDir, "package.json");
-  /* v8 ignore next */
-  if (await fs.pathExists(pkgPath)) {
-    const pkg = await fs.readJSON(pkgPath);
-    pkg.name = projectName;
-    await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
-  }
+    const pkgPath = path.join(targetDir, "package.json");
+    /* v8 ignore next */
+    if (await fs.pathExists(pkgPath)) {
+      const pkg = await fs.readJSON(pkgPath);
+      pkg.name = projectName;
+      await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
+    }
 
-  const gitignorePath = path.join(targetDir, "_gitignore");
-  /* v8 ignore next */
-  if (await fs.pathExists(gitignorePath)) {
-    await fs.rename(gitignorePath, path.join(targetDir, ".gitignore"));
-  }
+    const gitignorePath = path.join(targetDir, "_gitignore");
+    /* v8 ignore next */
+    if (await fs.pathExists(gitignorePath)) {
+      await fs.rename(gitignorePath, path.join(targetDir, ".gitignore"));
+    }
 
-  if (buildTool === BuildToolOption.NextJS && withInspector) {
-    console.warn(t.generator.inspectorNotSupported);
-  }
+    if (buildTool === BuildToolOption.NextJS && withInspector) {
+      console.warn(t.generator.inspectorNotSupported);
+    }
 
-  if (buildTool === BuildToolOption.Vite) {
-    await generateViteConfig(targetDir, { withInspector });
-  } else if (buildTool === BuildToolOption.NextJS) {
-    await generateNextConfig(targetDir, { uiLibrary: options.uiLibrary });
+    if (buildTool === BuildToolOption.Vite) {
+      await generateViteConfig(targetDir, { withInspector, cssOption: options.cssOption });
+    } else if (buildTool === BuildToolOption.NextJS) {
+      await generateNextConfig(targetDir, { uiLibrary: options.uiLibrary, cssOption: options.cssOption });
+    }
+
+    const emotionUILibraries: (UILibraryOption | string)[] = [UILibraryOption.MaterialUI];
+    if (
+      options.cssOption === CSSOption.TailwindCSS &&
+      emotionUILibraries.includes(options.uiLibrary)
+    ) {
+      console.warn(t.css.tailwindEmotionConflict(options.uiLibrary));
+    }
+  } finally {
+    await fs.rm(templatePath, { recursive: true, force: true });
   }
 }
 
@@ -67,7 +81,7 @@ async function buildFromModules(
   options: GenerateOptions,
   t: LocaleConfig,
 ): Promise<string> {
-  const { buildTool, useTS, uiLibrary, dataFetching, httpClient, addons, userConfig } =
+  const { buildTool, useTS, uiLibrary, dataFetching, httpClient, addons, userConfig, cssOption } =
     options;
   const tempDir = path.join(os.tmpdir(), `seele-starter-${Date.now()}`);
   const baseName = `${buildTool}-${useTS ? "ts" : "js"}`;
@@ -76,6 +90,17 @@ async function buildFromModules(
     `../templates/modules/base/${baseName}`,
   );
   await fs.copy(basePath, tempDir);
+
+  if (cssOption !== CSSOption.None) {
+    const cssKey = `${cssOption}-${buildTool}`;
+    const cssModulePath = path.join(
+      import.meta.dirname,
+      `../templates/modules/css/${cssKey}`,
+    );
+    if (await fs.pathExists(cssModulePath)) {
+      await mergeModule(tempDir, cssModulePath, true);
+    }
+  }
 
   if (uiLibrary !== UILibraryOption.None) {
     const nextjsVariant = path.join(

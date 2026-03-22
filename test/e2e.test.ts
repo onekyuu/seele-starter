@@ -1,4 +1,4 @@
-import { BuildToolOption, DataFetchingOption, HttpClientOption, PackageManagerOption, UILibraryOption } from "../src/types";
+import { BuildToolOption, CSSOption, DataFetchingOption, HttpClientOption, PackageManagerOption, UILibraryOption } from "../src/types";
 import { describe } from "vitest";
 import path from "node:path";
 import os from "node:os";
@@ -16,7 +16,10 @@ const testCases = [
       withInspector: false,
       dataFetching: DataFetchingOption.TanstackQuery,
       httpClient: HttpClientOption.Fetch,
-      uiLibrary: UILibraryOption.TailwindCSS
+      cssOption: CSSOption.TailwindCSS,
+      uiLibrary: UILibraryOption.None,
+      addons: [],
+      userConfig: { version: "1.0.0", customTemplates: { ui: [], httpClient: [], addons: [] } },
     },
     expected: ["package.json", "vite.config.ts", "tsconfig.json", ".gitignore"]
   },
@@ -30,7 +33,10 @@ const testCases = [
       withInspector: false,
       dataFetching: DataFetchingOption.None,
       httpClient: HttpClientOption.Fetch,
-      uiLibrary: UILibraryOption.None
+      cssOption: CSSOption.None,
+      uiLibrary: UILibraryOption.None,
+      addons: [],
+      userConfig: { version: "1.0.0", customTemplates: { ui: [], httpClient: [], addons: [] } },
     },
     expected: ["package.json", "next.config.js", ".gitignore"]
   },

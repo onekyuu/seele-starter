@@ -36,6 +36,7 @@ export interface LocaleConfig {
   };
   dataFetching: DataFetching;
   httpClient: HttpClient;
+  css: CSS;
   uiLibrary: UILibrary;
   overwrite: {
     message: string;
@@ -77,9 +78,18 @@ interface HttpClient {
   axios: SelectOption;
 }
 
-interface UILibrary {
+interface CSS {
   message: string;
   tailwindcss: SelectOption;
+  sass: SelectOption;
+  less: SelectOption;
+  none: SelectOption;
+  shadcnRequiresTailwind: string;
+  tailwindEmotionConflict: (uiLib: string) => string;
+}
+
+interface UILibrary {
+  message: string;
   antd: SelectOption;
   materialUI: SelectOption;
   shadcn: SelectOption;

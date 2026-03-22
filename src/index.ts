@@ -6,6 +6,7 @@ import { locales } from "./locales";
 import { setLocale } from "./locale";
 import {
   BuildToolOption,
+  CSSOption,
   DataFetchingOption,
   HttpClientOption,
   OverwriteOption,
@@ -19,6 +20,7 @@ import fs from "fs-extra";
 import { loadConfig } from "./config/loader";
 import { getCustomAddons, mergeHttpClientOptions, mergeUIOptions } from "./config/merger";
 import { buildAppliedSummary } from "./config/display";
+import { logo } from "./assets";
 
 function runInstall(packageManager: string, cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -38,7 +40,7 @@ function runInstall(packageManager: string, cwd: string): Promise<void> {
 
 async function init() {
   console.clear();
-  p.intro(color.bgCyan(color.black(" Seele Starter")));
+  p.intro(color.bgCyan(logo));
   const lang = await p.select({
     message: "Select your language / 选择你的语言 / 言語を選択してください",
     options: [
@@ -167,12 +169,50 @@ async function init() {
     },
   });
 
+  const cssOption = await p.select({
+    message: t.css.message,
+    options: [
+      {
+        value: CSSOption.TailwindCSS,
+        label: t.css.tailwindcss.label,
+        hint: t.css.tailwindcss.hint,
+      },
+      {
+        value: CSSOption.Sass,
+        label: t.css.sass.label,
+        hint: t.css.sass.hint,
+      },
+      {
+        value: CSSOption.Less,
+        label: t.css.less.label,
+        hint: t.css.less.hint,
+      },
+      {
+        value: CSSOption.None,
+        label: t.css.none.label,
+        hint: t.css.none.hint,
+      },
+    ],
+    initialValue: CSSOption.TailwindCSS,
+  });
+  if (p.isCancel(cssOption)) {
+    p.cancel(t.messages.cancel);
+    process.exit(0);
+  }
+
+  function getUICompatibility(
+    uiValue: UILibraryOption | string,
+  ): { disabled: boolean; reason?: string } {
+    if (
+      uiValue === UILibraryOption.Shadcn &&
+      cssOption !== CSSOption.TailwindCSS
+    ) {
+      return { disabled: true, reason: t.css.shadcnRequiresTailwind };
+    }
+    return { disabled: false };
+  }
+
   const builtinUIOptions = [
-    {
-      value: UILibraryOption.TailwindCSS,
-      label: t.uiLibrary.tailwindcss.label,
-      hint: t.uiLibrary.tailwindcss.hint,
-    },
     {
       value: UILibraryOption.AntD,
       label: t.uiLibrary.antd.label,
@@ -192,7 +232,14 @@ async function init() {
       value: UILibraryOption.None,
       label: t.uiLibrary.none.label,
     },
-  ];
+  ].map((opt) => {
+    const compat = getUICompatibility(opt.value);
+    return {
+      ...opt,
+      hint: compat.disabled ? compat.reason : opt.hint,
+      disabled: compat.disabled,
+    };
+  });
 
   const uiOptions = mergeUIOptions(builtinUIOptions, userConfig);
 
@@ -201,7 +248,7 @@ async function init() {
       p.select({
         message: t.uiLibrary.message,
         options: uiOptions,
-        initialValue: UILibraryOption.TailwindCSS,
+        initialValue: UILibraryOption.None,
       }),
   });
 
@@ -281,6 +328,7 @@ async function init() {
     ...data,
     httpClient: data.httpClient as HttpClientOption | string,
     ...ui,
+    cssOption: cssOption as CSSOption,
     addons: selectedAddons,
     userConfig,
   });
