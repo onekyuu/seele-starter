@@ -139,6 +139,19 @@ describe("generate()", () => {
     );
     warnSpy.mockRestore();
   });
+  it("vite.config.ts should have inspector and tailwind imports on separate lines when both are enabled", async () => {
+    await generate({ ...baseOptions, withInspector: true, cssOption: CSSOption.TailwindCSS });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "vite.config.ts"),
+      "utf-8",
+    );
+    const lines = content.split('\n');
+    const inspectorLine = lines.findIndex(l => l.includes('@react-dev-inspector/vite-plugin'));
+    const tailwindLine = lines.findIndex(l => l.includes('@tailwindcss/vite'));
+    expect(inspectorLine).toBeGreaterThanOrEqual(0);
+    expect(tailwindLine).toBeGreaterThanOrEqual(0);
+    expect(inspectorLine).not.toBe(tailwindLine);
+  });
 });
 
 describe("Module Merge: deps in package.json", () => {

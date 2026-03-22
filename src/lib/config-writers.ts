@@ -22,10 +22,10 @@ export async function generateViteConfig(
       : "";
   const tailwindPlugin =
     options.cssOption === CSSOption.TailwindCSS ? "\n    tailwindcss()," : "";
+  const extraImports = [inspectorImport, tailwindImport].filter(Boolean).join('\n');
   const configContent = `import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-${inspectorImport}${tailwindImport}
-
+${extraImports ? extraImports + '\n' : ''}
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
