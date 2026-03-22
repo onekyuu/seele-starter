@@ -29,6 +29,7 @@ export interface GenerateOptions {
   uiLibrary: UILibraryOption | string;
   addons: string[];
   userConfig: UserConfig;
+  onTempDirCreated?: (tempDir: string) => void;
 }
 
 export async function generate(options: GenerateOptions) {
@@ -36,6 +37,7 @@ export async function generate(options: GenerateOptions) {
   const t = getLocale();
   const targetDir = path.resolve(process.cwd(), projectName);
   const templatePath = await buildFromModules(options, t);
+  options.onTempDirCreated?.(templatePath);
 
   try {
     await fs.ensureDir(targetDir);

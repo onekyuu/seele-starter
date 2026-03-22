@@ -295,6 +295,7 @@ async function init() {
   const shouldInstallDeps = installDepsResult;
 
   const targetDir = path.resolve(process.cwd(), basic.name);
+  let isNewTargetDir = true;
   if (await fs.pathExists(targetDir)) {
     const overwriteResult = await p.select({
       message: t.overwrite.message,
@@ -313,25 +314,64 @@ async function init() {
     }
     if (overwriteResult === OverwriteOption.Overwrite) {
       await fs.remove(targetDir);
+    } else {
+      isNewTargetDir = false;
     }
   }
 
   const s = p.spinner();
   s.start(t.messages.generating || "Generating project...");
 
-  await generate({
-    projectName: basic.name,
-    buildTool: basic.buildTool,
-    packageManager: basic.packageManager,
-    useTS: basic.useTS,
-    withInspector: withInspector,
-    ...data,
-    httpClient: data.httpClient as HttpClientOption | string,
-    ...ui,
-    cssOption: cssOption as CSSOption,
-    addons: selectedAddons,
-    userConfig,
-  });
+  const cleanupState = {
+    tempDir: null as string | null,
+    targetDir: isNewTargetDir ? targetDir : null,
+  };
+  let cleanupInProgress = false;
+
+  const handleSignal = async () => {
+    if (cleanupInProgress) return;
+    cleanupInProgress = true;
+
+    s.stop("Generation cancelled.");
+
+    try {
+      if (cleanupState.tempDir) {
+        await fs.rm(cleanupState.tempDir, { recursive: true, force: true });
+      }
+    } catch {}
+    try {
+      if (cleanupState.targetDir) {
+        await fs.rm(cleanupState.targetDir, { recursive: true, force: true });
+      }
+    } catch {}
+
+    process.exit(1);
+  };
+
+  process.on("SIGINT", handleSignal);
+  process.on("SIGTERM", handleSignal);
+
+  try {
+    await generate({
+      projectName: basic.name,
+      buildTool: basic.buildTool,
+      packageManager: basic.packageManager,
+      useTS: basic.useTS,
+      withInspector: withInspector,
+      ...data,
+      httpClient: data.httpClient as HttpClientOption | string,
+      ...ui,
+      cssOption: cssOption as CSSOption,
+      addons: selectedAddons,
+      userConfig,
+      onTempDirCreated: (dir) => { cleanupState.tempDir = dir; },
+    });
+    cleanupState.targetDir = null;
+  } finally {
+    process.off("SIGINT", handleSignal);
+    process.off("SIGTERM", handleSignal);
+  }
+
   s.stop(t.messages.finished || "Project generated!");
 
   const summary = buildAppliedSummary({
