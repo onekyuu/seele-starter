@@ -1,6 +1,18 @@
 import type { LocaleConfig } from "../types";
 
 export const en: LocaleConfig = {
+  config: {
+    templatePathNotExist: (value, type) => `Custom Template "${value}" (${type}) path does not exist`,
+    parseError: (configPath) => `Failed to parse config file (invalid JSON):\n  ${configPath}\n  Using built-in defaults.`,
+    invalidFormat: (configPath, issues) => `Config file has invalid format:\n  ${configPath}\n${issues}\n  Using built-in defaults.`,
+  },
+  generator: {
+    inspectorNotSupported: "Inspector is not supported for Next.js. Skipping inspector setup.",
+    templateNotFound: (type, value) => `Template for ${type} "${value}" not found in built-in or custom templates.`,
+    depConflict: (pkg, from, to) => `Dependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
+    devDepConflict: (pkg, from, to) => `DevDependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
+    scriptConflict: (script, existing) => `Script conflict for "${script}": keeping existing value "${existing}".`,
+  },
   projectName: { message: "Project Name:" },
   buildTool: {
     message: "Select Build Tool",
@@ -84,6 +96,7 @@ export const en: LocaleConfig = {
     nextSteps: "Next steps:\n",
     generating: "Generating project...",
     finished: "Project generated!",
+    summary: "📦 Configuration Summary",
   },
   error: {
     noName: "Project name cannot be empty",

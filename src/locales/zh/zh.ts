@@ -1,6 +1,18 @@
 import type { LocaleConfig } from "../types";
 
 export const zh: LocaleConfig = {
+  config: {
+    templatePathNotExist: (value, type) => `自定义模板 "${value}"（${type}）路径不存在`,
+    parseError: (configPath) => `配置文件解析失败（JSON 格式错误）：\n  ${configPath}\n  使用内置默认配置。`,
+    invalidFormat: (configPath, issues) => `配置文件格式不正确：\n  ${configPath}\n${issues}\n  使用内置默认配置。`,
+  },
+  generator: {
+    inspectorNotSupported: "Inspector 不支持 Next.js，已跳过。",
+    templateNotFound: (type, value) => `未找到模板：${type} "${value}"（不在内置模板或自定义模板中）。`,
+    depConflict: (pkg, from, to) => `依赖版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
+    devDepConflict: (pkg, from, to) => `devDependency 版本冲突 "${pkg}"：当前为 "${from}"，partial 为 "${to}"，使用 partial 版本。`,
+    scriptConflict: (script, existing) => `script "${script}" 已存在，保留现有值 "${existing}"。`,
+  },
   projectName: {
     message: "项目名称:",
   },
@@ -86,6 +98,7 @@ export const zh: LocaleConfig = {
     nextSteps: "下一步操作:\n",
     generating: "正在生成项目...",
     finished: "项目生成完成！",
+    summary: "📦 已配置",
   },
   error: {
     noName: "项目名称不能为空",

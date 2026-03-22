@@ -3,6 +3,7 @@ import * as p from "@clack/prompts";
 import color from "picocolors";
 import { generate } from "./generator";
 import { locales } from "./locales";
+import { setLocale } from "./locale";
 import {
   BuildToolOption,
   DataFetchingOption,
@@ -15,6 +16,9 @@ import { LocaleConfig } from "./locales/types";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import fs from "fs-extra";
+import { loadConfig } from "./config/loader";
+import { getCustomAddons, mergeHttpClientOptions, mergeUIOptions } from "./config/merger";
+import { buildAppliedSummary } from "./config/display";
 
 function runInstall(packageManager: string, cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -47,7 +51,9 @@ async function init() {
     p.cancel("Operation cancelled");
     process.exit(0);
   }
+  setLocale(lang as string);
   const t: LocaleConfig = locales[lang as keyof typeof locales];
+  const userConfig = await loadConfig();
 
   const basic = await p.group(
     {
@@ -110,7 +116,20 @@ async function init() {
     },
   );
 
-  const data = (await p.group({
+  const builtinHttpOptions = [
+    {
+      value: HttpClientOption.Fetch,
+      label: t.httpClient.fetch.label,
+      hint: t.httpClient.fetch.hint,
+    },
+    {
+      value: HttpClientOption.Axios,
+      label: t.httpClient.axios.label,
+      hint: t.httpClient.axios.hint,
+    },
+  ];
+
+  const data = await p.group({
     dataFetching: () =>
       p.select({
         message: t.dataFetching.message,
@@ -133,61 +152,59 @@ async function init() {
         ],
         initialValue: DataFetchingOption.TanstackQuery,
       }),
-    httpClient: ({ results }) =>
-      results.dataFetching !== DataFetchingOption.None
+    httpClient: ({ results }) => {
+      const httpClientOptions = mergeHttpClientOptions(
+        builtinHttpOptions,
+        userConfig,
+      );
+      return results.dataFetching !== DataFetchingOption.None
         ? p.select({
             message: t.httpClient.message,
-            options: [
-              {
-                value: HttpClientOption.Fetch,
-                label: t.httpClient.fetch.label,
-                hint: t.httpClient.fetch.hint,
-              },
-              {
-                value: HttpClientOption.Axios,
-                label: t.httpClient.axios.label,
-                hint: t.httpClient.axios.hint,
-              },
-            ],
+            options: httpClientOptions,
             initialValue: HttpClientOption.Fetch,
           })
-        : Promise.resolve(HttpClientOption.Fetch),
-  })) as { dataFetching: DataFetchingOption; httpClient: HttpClientOption };
+        : Promise.resolve(HttpClientOption.Fetch);
+    },
+  });
+
+  const builtinUIOptions = [
+    {
+      value: UILibraryOption.TailwindCSS,
+      label: t.uiLibrary.tailwindcss.label,
+      hint: t.uiLibrary.tailwindcss.hint,
+    },
+    {
+      value: UILibraryOption.AntD,
+      label: t.uiLibrary.antd.label,
+      hint: t.uiLibrary.antd.hint,
+    },
+    {
+      value: UILibraryOption.MaterialUI,
+      label: t.uiLibrary.materialUI.label,
+      hint: t.uiLibrary.materialUI.hint,
+    },
+    {
+      value: UILibraryOption.Shadcn,
+      label: t.uiLibrary.shadcn.label,
+      hint: t.uiLibrary.shadcn.hint,
+    },
+    {
+      value: UILibraryOption.None,
+      label: t.uiLibrary.none.label,
+    },
+  ];
+
+  const uiOptions = mergeUIOptions(builtinUIOptions, userConfig);
 
   const ui = await p.group({
     uiLibrary: () =>
       p.select({
         message: t.uiLibrary.message,
-        options: [
-          {
-            value: UILibraryOption.TailwindCSS,
-            label: t.uiLibrary.tailwindcss.label,
-            hint: t.uiLibrary.tailwindcss.hint,
-          },
-          {
-            value: UILibraryOption.AntD,
-            label: t.uiLibrary.antd.label,
-            hint: t.uiLibrary.antd.hint,
-          },
-          {
-            value: UILibraryOption.MaterialUI,
-            label: t.uiLibrary.materialUI.label,
-            hint: t.uiLibrary.materialUI.hint,
-          },
-          {
-            value: UILibraryOption.Shadcn,
-            label: t.uiLibrary.shadcn.label,
-            hint: t.uiLibrary.shadcn.hint,
-          },
-          {
-            value: UILibraryOption.None,
-            label: t.uiLibrary.none.label,
-            hint: t.uiLibrary.none.hint,
-          },
-        ],
+        options: uiOptions,
         initialValue: UILibraryOption.TailwindCSS,
       }),
   });
+
   let withInspector = false;
   if (basic.buildTool === "vite") {
     const result = await p.confirm({
@@ -201,6 +218,23 @@ async function init() {
       process.exit(0);
     }
     withInspector = result;
+  }
+
+  const customAddons = getCustomAddons(userConfig)
+  let selectedAddons: string[] = []
+  if (customAddons.length > 0) {
+    const addonResult = await p.multiselect({
+      message: "Select custom addons (optional)",
+      options: customAddons,
+      required: false,
+    })
+
+    if (p.isCancel(addonResult)) {
+      p.cancel(t.messages.cancel);
+      process.exit(0);
+    }
+
+    selectedAddons = addonResult as string[];
   }
 
   const installDepsResult = await p.confirm({
@@ -223,7 +257,10 @@ async function init() {
         { value: OverwriteOption.Cancel, label: t.overwrite.cancel },
       ],
     });
-    if (p.isCancel(overwriteResult) || overwriteResult === OverwriteOption.Cancel) {
+    if (
+      p.isCancel(overwriteResult) ||
+      overwriteResult === OverwriteOption.Cancel
+    ) {
       p.cancel(t.messages.cancel);
       process.exit(0);
     }
@@ -242,9 +279,23 @@ async function init() {
     useTS: basic.useTS,
     withInspector: withInspector,
     ...data,
+    httpClient: data.httpClient as HttpClientOption | string,
     ...ui,
+    addons: selectedAddons,
+    userConfig,
   });
   s.stop(t.messages.finished || "Project generated!");
+
+  const summary = buildAppliedSummary({
+   uiLibrary: ui.uiLibrary,
+    httpClient: data.httpClient as HttpClientOption | string,
+    dataFetching: data.dataFetching,
+    addons: selectedAddons,
+    userConfig,
+  })
+  if (summary) {
+    p.note(summary, t.messages.summary || "Summary");
+  }
 
   const projectDir = path.resolve(process.cwd(), basic.name);
   if (shouldInstallDeps) {

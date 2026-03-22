@@ -1,6 +1,18 @@
 import type { LocaleConfig } from "../types";
 
 export const ja: LocaleConfig = {
+  config: {
+    templatePathNotExist: (value, type) => `カスタムテンプレート "${value}"（${type}）のパスが存在しません`,
+    parseError: (configPath) => `設定ファイルの解析に失敗しました（JSON形式エラー）：\n  ${configPath}\n  組み込みのデフォルト設定を使用します。`,
+    invalidFormat: (configPath, issues) => `設定ファイルの形式が正しくありません：\n  ${configPath}\n${issues}\n  組み込みのデフォルト設定を使用します。`,
+  },
+  generator: {
+    inspectorNotSupported: "InspectorはNext.jsをサポートしていません。セットアップをスキップします。",
+    templateNotFound: (type, value) => `テンプレートが見つかりません：${type} "${value}"（組み込みテンプレートもカスタムテンプレートにも存在しません）。`,
+    depConflict: (pkg, from, to) => `依存関係のバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
+    devDepConflict: (pkg, from, to) => `devDependencyのバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
+    scriptConflict: (script, existing) => `スクリプト "${script}" は既に存在します。既存の値 "${existing}" を保持します。`,
+  },
   projectName: { message: "プロジェクト名:" },
   buildTool: {
     message: "ビルドツールを選択",
@@ -85,6 +97,7 @@ export const ja: LocaleConfig = {
     nextSteps: "次のステップ:\n",
     generating: "プロジェクトを生成しています...",
     finished: "プロジェクトの生成が完了しました！",
+    summary: "📦 設定内容",
   },
   error: {
     noName: "プロジェクト名を入力してください",

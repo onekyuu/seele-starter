@@ -7,9 +7,10 @@ import {
   UILibraryOption,
 } from "./types";
 import path from "node:path";
-import os, { tmpdir } from "node:os";
+import os from "node:os";
 import fs from "fs-extra";
 import { generate } from "./generator";
+import { en } from "./locales/en/en";
 
 const baseOptions = {
   projectName: "test-project",
@@ -20,6 +21,11 @@ const baseOptions = {
   dataFetching: DataFetchingOption.None,
   httpClient: HttpClientOption.Fetch,
   uiLibrary: UILibraryOption.None,
+  addons: [],
+  userConfig: {
+    version: "1.0.0",
+    customTemplates: { ui: [], httpClient: [], addons: [] },
+  },
 };
 
 describe("generate()", () => {
@@ -82,9 +88,7 @@ describe("generate()", () => {
       buildTool: BuildToolOption.NextJS,
       withInspector: true,
     });
-    expect(warnSpy).toHaveBeenCalledWith(
-      "Inspector is not supported for Next.js. Skipping inspector setup.",
-    );
+    expect(warnSpy).toHaveBeenCalledWith(en.generator.inspectorNotSupported);
     warnSpy.mockRestore();
   }, 30000);
   it("Should use JS template when useTS is false", async () => {

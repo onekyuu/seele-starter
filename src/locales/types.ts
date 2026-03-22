@@ -1,4 +1,16 @@
 export interface LocaleConfig {
+  config: {
+    templatePathNotExist: (value: string, type: string) => string;
+    parseError: (configPath: string) => string;
+    invalidFormat: (configPath: string, issues: string) => string;
+  };
+  generator: {
+    inspectorNotSupported: string;
+    templateNotFound: (type: string, value: string) => string;
+    depConflict: (pkg: string, from: string, to: string) => string;
+    devDepConflict: (pkg: string, from: string, to: string) => string;
+    scriptConflict: (script: string, existing: string) => string;
+  };
   projectName: {
     message: string;
   };
@@ -44,6 +56,7 @@ export interface LocaleConfig {
     nextSteps?: string;
     generating?: string;
     finished?: string;
+    summary?: string;
   };
   error: {
     noName?: string;
@@ -77,4 +90,3 @@ interface SelectOption {
   label: string;
   hint?: string;
 }
-
