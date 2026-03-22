@@ -78,6 +78,16 @@ describe("generate()", () => {
     const content = await fs.readFile(configPath, "utf-8");
     expect(content).not.toContain("@react-dev-inspector/vite-plugin");
   });
+  it("package.json should contain @react-dev-inspector/vite-plugin in devDependencies when withInspector is true", async () => {
+    await generate({ ...baseOptions, withInspector: true });
+    const pkg = await fs.readJSON(path.join(tempDir, "test-project", "package.json"));
+    expect(Object.keys(pkg.devDependencies ?? {})).toContain("@react-dev-inspector/vite-plugin");
+  });
+  it("package.json should NOT contain @react-dev-inspector/vite-plugin when withInspector is false", async () => {
+    await generate({ ...baseOptions, withInspector: false });
+    const pkg = await fs.readJSON(path.join(tempDir, "test-project", "package.json"));
+    expect(Object.keys(pkg.devDependencies ?? {})).not.toContain("@react-dev-inspector/vite-plugin");
+  });
   it("Should generate next.config.js when buildTool is Next", async () => {
     await generate({ ...baseOptions, buildTool: BuildToolOption.NextJS });
     const configPath = path.join(tempDir, "test-project", "next.config.js");

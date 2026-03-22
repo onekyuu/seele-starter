@@ -120,6 +120,14 @@ async function buildFromModules(
     await mergeModule(tempDir, uiModulePath);
   }
 
+  if (buildTool === BuildToolOption.Vite && options.withInspector) {
+    const inspectorModulePath = path.join(
+      import.meta.dirname,
+      `../templates/modules/inspector`,
+    );
+    await mergeModule(tempDir, inspectorModulePath);
+  }
+
   if (dataFetching !== DataFetchingOption.None) {
     const dataKey = `${dataFetching}-${httpClient}`;
     const nextjsVariant = path.join(
