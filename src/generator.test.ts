@@ -70,13 +70,13 @@ describe("generate()", () => {
     await generate({ ...baseOptions, withInspector: true });
     const configPath = path.join(tempDir, "test-project", "vite.config.ts");
     const content = await fs.readFile(configPath, "utf-8");
-    expect(content).toContain("@react-dev-inspector/vite-plugin");
+    expect(content).toContain("inspectorPkg");
   });
   it("vite.config.ts should not contain inspector import when withInspector is false", async () => {
     await generate({ ...baseOptions, withInspector: false });
     const configPath = path.join(tempDir, "test-project", "vite.config.ts");
     const content = await fs.readFile(configPath, "utf-8");
-    expect(content).not.toContain("@react-dev-inspector/vite-plugin");
+    expect(content).not.toContain("inspectorPkg");
   });
   it("package.json should contain @react-dev-inspector/vite-plugin in devDependencies when withInspector is true", async () => {
     await generate({ ...baseOptions, withInspector: true });

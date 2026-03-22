@@ -8,14 +8,9 @@ export async function generateViteConfig(
 ): Promise<void> {
   const configPath = path.join(targetDir, "vite.config.ts");
   const inspectorImport = options.withInspector
-    ? "import { inspector } from '@react-dev-inspector/vite-plugin'"
+    ? "import * as inspectorPkg from '@react-dev-inspector/vite-plugin'; const inspector = inspectorPkg.inspectorServer"
     : "";
-  const inspectorPlugin = options.withInspector
-    ? `
-    inspector({
-      // 开发环境下按住 Ctrl/Cmd + Shift 并点击元素即可跳转到对应代码
-    }),`
-    : "";
+  const inspectorPlugin = options.withInspector ? "\n    inspector()," : "";
   const tailwindImport =
     options.cssOption === CSSOption.TailwindCSS
       ? "import tailwindcss from '@tailwindcss/vite'"
