@@ -2,6 +2,8 @@
 
 **[English](../README.md) | 中文 | [日本語](README.ja.md)**
 
+![demo](https://github.com/onekyuu/seele-starter/blob/main/assets/demo.gif?raw=true)
+
 ---
 
 一个交互式 React 项目脚手架 CLI，支持 Vite / Next.js，按需组合 UI 库与数据请求方案。

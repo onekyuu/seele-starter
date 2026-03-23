@@ -2,7 +2,7 @@
 
 **English | [中文](docs/README.zh.md) | [日本語](docs/README.ja.md)**
 
-![demo](./assets/demo.gif)
+![demo](https://github.com/onekyuu/seele-starter/blob/main/assets/demo.gif?raw=true)
 
 ---
 

@@ -1,0 +1,45 @@
+@primary-color: #1d365d;
+@text-color: #4b5563;
+@bg-color: #f9fafb;
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: @bg-color;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+  .title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: @primary-color;
+    margin-bottom: 1rem;
+  }
+  
+  .description {
+    font-size: 1.125rem;
+    color: @text-color;
+  }
+}
+
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  color: #6b7280;
+
+  strong {
+    color: #111827;
+    font-weight: 600;
+  }
+}

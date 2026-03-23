@@ -38,9 +38,44 @@ function runInstall(packageManager: string, cwd: string): Promise<void> {
   });
 }
 
+function getUpdateLatestCommand(packageManager: string): { cmd: string; args: string[] } {
+  switch (packageManager) {
+    case "yarn":
+      return { cmd: "yarn", args: ["up", "--latest"] };
+    case "pnpm":
+      return { cmd: "pnpm", args: ["update", "--latest"] };
+    default:
+      return { cmd: "npm", args: ["update", "--latest"] };
+  }
+}
+
+function runUpdateLatest(packageManager: string, cwd: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const { cmd, args } = getUpdateLatestCommand(packageManager);
+    const proc = spawn(cmd, args, {
+      cwd,
+      stdio: "pipe",
+      shell: process.platform === "win32",
+    });
+    let stderr = "";
+    proc.stderr?.on("data", (data) => {
+      stderr += data.toString();
+    });
+    proc.on("close", (code) => {
+      if (code === 0) resolve();
+      else if (stderr.includes("EBADENGINE")) {
+        resolve();
+      } else {
+        reject(new Error(`${cmd} ${args.join(" ")} exited with code ${code}`));
+      }
+    });
+    proc.on("error", reject);
+  });
+}
+
 async function init() {
   console.clear();
-  p.intro(color.bgCyan(logo));
+  p.intro(color.cyan(logo));
   const lang = await p.select({
     message: "Select your language / 选择你的语言 / 言語を選択してください",
     options: [
@@ -374,6 +409,17 @@ async function init() {
 
   s.stop(t.messages.finished || "Project generated!");
 
+  const projectDir = path.resolve(process.cwd(), basic.name);
+  const updateSpinner = p.spinner();
+  updateSpinner.start("Updating dependencies to latest...");
+  try {
+    await runUpdateLatest(basic.packageManager, projectDir);
+    updateSpinner.stop("Dependencies updated to latest!");
+  } catch {
+    updateSpinner.stop();
+    p.log.warn("Failed to update dependencies, using template versions");
+  }
+
   const summary = buildAppliedSummary({
    uiLibrary: ui.uiLibrary,
     httpClient: data.httpClient as HttpClientOption | string,
@@ -385,7 +431,6 @@ async function init() {
     p.note(summary, t.messages.summary || "Summary");
   }
 
-  const projectDir = path.resolve(process.cwd(), basic.name);
   if (shouldInstallDeps) {
     const installSpinner = p.spinner();
     installSpinner.start(t.installDeps.installing);

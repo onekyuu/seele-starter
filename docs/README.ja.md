@@ -2,6 +2,8 @@
 
 **[English](../README.md) | [中文](README.zh.md) | 日本語**
 
+![demo](https://github.com/onekyuu/seele-starter/blob/main/assets/demo.gif?raw=true)
+
 ---
 
 Vite / Next.js をサポートするインタラクティブな React プロジェクトスキャフォールド CLI です。UI ライブラリとデータリクエスト方式をニーズに応じて組み合わせることができます。
