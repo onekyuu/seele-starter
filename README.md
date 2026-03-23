@@ -79,3 +79,10 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
 | SWR | Fetch | ✅ | ✅ |
 | None | — | ✅ | ✅ |
+
+### HTTP Client
+
+| HTTP Client | Vite | Next.js |
+|-------------|------|---------|
+| Fetch | ✅ | ✅ |
+| Axios | ✅ | ✅ |

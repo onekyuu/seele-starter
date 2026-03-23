@@ -5,20 +5,33 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- **Templates restructure**: Unified template modules under `templates/modules/` with merged CSS, UI, and data-fetching templates
+  - CSS: `tailwindcss/`, `sass/`, `less/` each support both Vite and Next.js
+  - UI: `antd/`, `mui/`, `shadcn/` each support both Vite and Next.js
+  - Data-fetching: `tanstack-query/` and `swr/` merged to support all HTTP client options
+  - HTTP client: `http-client/fetch/` and `http-client/axios/` as independent modules
+  - Next.js templates: `app/` directory moved to `src/app/` for consistent structure
 - Independent CSS solution selection step (Tailwind CSS / Sass / Less / Plain CSS)
-- CSS module templates (`tailwindcss-vite`, `tailwindcss-nextjs`, `sass-vite`, `sass-nextjs`, `less-vite`, `less-nextjs`)
+- Auto-update dependencies to latest stable versions (`npm/pnpm/yarn update --latest`) after project generation
+- `src/config/versions.ts`: Centralized version constants for all dependencies
+- `src/lib/project-cleaner.ts`: Unified cleanup logic for framework-specific files
 - Compatibility warning when combining Tailwind CSS with Emotion-based UI libraries (e.g. Material-UI)
-- shadcn/ui is automatically disabled with a hint when Tailwind CSS is not selected as the CSS solution
+- shadcn/ui is automatically disabled with a hint when Tailwind CSS is not selected
 
 ### Changed
-- Removed Tailwind CSS from UI library options — now handled by the dedicated CSS solution step
-- `generateViteConfig` accepts a `cssOption` parameter and injects the `@tailwindcss/vite` plugin when Tailwind is selected
-- `generateNextConfig` now uses `cssOption` instead of `uiLibrary` to control Tailwind-related comments
-- `mergeModule` accepts an optional `overwrite` parameter; CSS template merging uses `overwrite: true`
+- **TailwindCSS v4 support**: 
+  - Next.js uses `@tailwindcss/postcss` plugin via `postcss.config.mjs`
+  - Vite uses `@tailwindcss/vite` plugin
+  - `generateViteConfig` accepts `cssOption` parameter
+  - `generateNextConfig` now uses `cssOption` instead of `uiLibrary`
+- `mergeModule` accepts optional `overwrite` parameter; CSS template merging uses `overwrite: true`
 - `generate()` wraps temp directory cleanup in `try/finally` to prevent leaks
+- Tests moved to `src/__tests__/` directory; `generator.test.ts` split into `generator.test.ts` and `generator-modules.test.ts`
 
 ### Fixed
 - CSS template files (`src/index.css`, `app/globals.css`) were silently skipped instead of overwriting base template files of the same name
+- `cleanupFrameworkFiles` incorrectly deleted `src/app/` for Vite + Antd combinations — now preserves `src/app/` and `AntdRegistry` files when Antd is selected
+- Test race condition: `Date.now()` replaced with `crypto.randomUUID()` for temp directory naming
 
 ---
 

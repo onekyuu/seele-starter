@@ -79,3 +79,10 @@ yarn dlx seele-starter
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
 | SWR | Fetch | ✅ | ✅ |
 | なし | — | ✅ | ✅ |
+
+### HTTP クライアント
+
+| HTTP クライアント | Vite | Next.js |
+|-----------------|------|---------|
+| Fetch | ✅ | ✅ |
+| Axios | ✅ | ✅ |
