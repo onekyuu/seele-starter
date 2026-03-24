@@ -1,8 +1,43 @@
 export interface LocaleConfig {
   config: {
     templatePathNotExist: (value: string, type: string) => string;
+    fetchTemplateFailed: (label: string, type: string, error: string) => string;
     parseError: (configPath: string) => string;
     invalidFormat: (configPath: string, issues: string) => string;
+  };
+  cli: {
+    template: {
+      removeNameRequired: string;
+      unknownSubcommand: (subcommand: string) => string;
+      availableCommands: string;
+      list: {
+        noCachedTemplates: string;
+        cachedTemplatesTitle: string;
+        source: string;
+        cachedAt: string;
+        localPath: string;
+        unknownTemplate: string;
+        path: string;
+      };
+      update: {
+        noCachedTemplates: string;
+        updated: string;
+        updateFailed: (label: string, error: string) => string;
+      };
+      remove: {
+        deleted: string;
+        notFound: (targetLabel: string) => string;
+      };
+    };
+    cache: {
+      unknownSubcommand: (subcommand: string) => string;
+      availableCommands: string;
+      clean: {
+        confirmMessage: string;
+        cancelled: string;
+        cleaned: string;
+      };
+    };
   };
   generator: {
     inspectorNotSupported: string;

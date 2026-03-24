@@ -3,8 +3,43 @@ import type { LocaleConfig } from "../types";
 export const ja: LocaleConfig = {
   config: {
     templatePathNotExist: (value, type) => `カスタムテンプレート "${value}"（${type}）のパスが存在しません`,
+    fetchTemplateFailed: (label, type, error) => `カスタムテンプレート "${label}"（${type}）の取得に失敗しました: ${error}`,
     parseError: (configPath) => `設定ファイルの解析に失敗しました（JSON形式エラー）：\n  ${configPath}\n  組み込みのデフォルト設定を使用します。`,
     invalidFormat: (configPath, issues) => `設定ファイルの形式が正しくありません：\n  ${configPath}\n${issues}\n  組み込みのデフォルト設定を使用します。`,
+  },
+  cli: {
+    template: {
+      removeNameRequired: "削除するテンプレート名を指定してください：seele-starter template remove <name>",
+      unknownSubcommand: (subcommand) => `未知のサブコマンドです: template ${subcommand}`,
+      availableCommands: "利用可能なコマンド：seele-starter template list / update [name] / remove <name>",
+      list: {
+        noCachedTemplates: "キャッシュされたテンプレートはありません。",
+        cachedTemplatesTitle: "キャッシュされたテンプレート",
+        source: "ソース",
+        cachedAt: "キャッシュ日時",
+        localPath: "ローカルパス",
+        unknownTemplate: "不明なテンプレート",
+        path: "パス",
+      },
+      update: {
+        noCachedTemplates: "キャッシュされたリモートテンプレートはありません。",
+        updated: "更新完了：",
+        updateFailed: (label, error) => `更新失敗：${label}\n  ${error}`,
+      },
+      remove: {
+        deleted: "テンプレートキャッシュを削除しました：",
+        notFound: (targetLabel) => `"${targetLabel}" という名前のテンプレートキャッシュが見つかりません。`,
+      },
+    },
+    cache: {
+      unknownSubcommand: (subcommand) => `未知のサブコマンドです: cache ${subcommand}`,
+      availableCommands: "利用可能なコマンド：seele-starter cache clean",
+      clean: {
+        confirmMessage: "すべてのリモートテンプレートキャッシュを削除してもよろしいですか？この操作は元に戻せません。",
+        cancelled: "キャンセルしました",
+        cleaned: "すべてのリモートテンプレートキャッシュを削除しました。",
+      },
+    },
   },
   generator: {
     inspectorNotSupported: "InspectorはNext.jsをサポートしていません。セットアップをスキップします。",

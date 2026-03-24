@@ -4,10 +4,46 @@ export const zh: LocaleConfig = {
   config: {
     templatePathNotExist: (value, type) =>
       `自定义模板 "${value}"（${type}）路径不存在`,
+    fetchTemplateFailed: (label, type, error) =>
+      `获取自定义模板 "${label}"（${type}）失败: ${error}`,
     parseError: (configPath) =>
       `配置文件解析失败（JSON 格式错误）：\n  ${configPath}\n  使用内置默认配置。`,
     invalidFormat: (configPath, issues) =>
       `配置文件格式不正确：\n  ${configPath}\n${issues}\n  使用内置默认配置。`,
+  },
+  cli: {
+    template: {
+      removeNameRequired: "请提供要删除的模板名称：seele-starter template remove <name>",
+      unknownSubcommand: (subcommand) => `未知子命令：template ${subcommand}`,
+      availableCommands: "可用命令：seele-starter template list / update [name] / remove <name>",
+      list: {
+        noCachedTemplates: "暂无已缓存的模板。",
+        cachedTemplatesTitle: "已缓存的模板",
+        source: "来源",
+        cachedAt: "缓存时间",
+        localPath: "本地路径",
+        unknownTemplate: "未知模板",
+        path: "路径",
+      },
+      update: {
+        noCachedTemplates: "暂无已缓存的远程模板。",
+        updated: "已更新：",
+        updateFailed: (label, error) => `更新失败：${label}\n  ${error}`,
+      },
+      remove: {
+        deleted: "已删除模板缓存：",
+        notFound: (targetLabel) => `未找到名称为 "${targetLabel}" 的模板缓存。`,
+      },
+    },
+    cache: {
+      unknownSubcommand: (subcommand) => `未知子命令：cache ${subcommand}`,
+      availableCommands: "可用命令：seele-starter cache clean",
+      clean: {
+        confirmMessage: "确认清理所有远程模板缓存？此操作不可恢复。",
+        cancelled: "已取消",
+        cleaned: "已清理所有远程模板缓存。",
+      },
+    },
   },
   generator: {
     inspectorNotSupported: "Inspector 不支持 Next.js，已跳过。",

@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- **Remote template support**: Custom templates can now be fetched from git repositories via `source` field in `seele.config.json`
+- **CLI commands**:
+  - `seele-starter template list` — list cached remote templates
+  - `seele-starter template update [name]` — update cached remote templates
+  - `seele-starter template remove <name>` — remove cached remote template
+  - `seele-starter cache clean` — clean all remote template cache
+- **Internationalization for CLI commands**: All CLI output messages are now localized (en / zh / ja)
+
+### Changed
+- `src/config/loader.ts`: `expandTiele` renamed to `expandTilde`; supports remote template sources
+
+---
+
+## [0.4.0] - 2026-03-25
+
+### Added
 - **Templates restructure**: Unified template modules under `templates/modules/` with merged CSS, UI, and data-fetching templates
   - CSS: `tailwindcss/`, `sass/`, `less/` each support both Vite and Next.js
   - UI: `antd/`, `mui/`, `shadcn/` each support both Vite and Next.js

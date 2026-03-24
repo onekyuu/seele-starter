@@ -1,9 +1,10 @@
 import path from "node:path";
 import os from "node:os";
 import fs from "fs-extra";
-import { ConfigSchema, type UserConfig } from "./validator";
+import { ConfigSchema, TemplateSource, type UserConfig } from "./validator";
 import * as p from "@clack/prompts";
 import { getLocale } from "../locale";
+import { fetchRemoteTemplate } from "../remote/fetcher";
 
 const EMPYT_CONFIG: UserConfig = {
   version: "1.0.0",
@@ -14,7 +15,7 @@ const EMPYT_CONFIG: UserConfig = {
   },
 };
 
-function expandTiele(filePath: string): string {
+function expandTilde(filePath: string): string {
   if (filePath.startsWith("~/") || filePath === "~") {
     return path.join(os.homedir(), filePath.slice(1));
   }
@@ -22,17 +23,35 @@ function expandTiele(filePath: string): string {
 }
 
 async function filterValidTemplate(config: UserConfig): Promise<UserConfig> {
-  async function filterList<T extends { value: string; path: string }>(
-    list: T[],
-    typeName: string,
-  ): Promise<T[]> {
+  async function filterList<
+    T extends {
+      value: string;
+      path?: string;
+      source?: TemplateSource;
+      label: string;
+    },
+  >(list: T[], typeName: string): Promise<T[]> {
     const results: T[] = [];
     for (const template of list) {
-      const expandedPath = expandTiele(template.path);
-      if (await fs.pathExists(expandedPath)) {
-        results.push({ ...template, path: expandedPath });
-      } else {
-        p.log.warn(getLocale().config.templatePathNotExist(template.value, typeName));
+      if (template.source) {
+        try {
+          const cachedPath = await fetchRemoteTemplate(template.source, template.label)
+          results.push({ ...template, path: cachedPath });
+        } catch (error) {
+          p.log.warn(getLocale().config.fetchTemplateFailed(template.label, typeName, (error as Error).message));
+        }
+        continue;
+      }
+
+      if (template.path) {
+        const expandedPath = expandTilde(template.path);
+        if (await fs.pathExists(expandedPath)) {
+          results.push({ ...template, path: expandedPath });
+        } else {
+          p.log.warn(
+            getLocale().config.templatePathNotExist(template.value, typeName),
+          );
+        }
       }
     }
     return results;

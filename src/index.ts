@@ -3,7 +3,7 @@ import * as p from "@clack/prompts";
 import color from "picocolors";
 import { generate } from "./generator";
 import { locales } from "./locales";
-import { setLocale } from "./locale";
+import { setLocale, getLocale } from "./locale";
 import {
   BuildToolOption,
   CSSOption,
@@ -21,6 +21,7 @@ import { loadConfig } from "./config/loader";
 import { getCustomAddons, mergeHttpClientOptions, mergeUIOptions } from "./config/merger";
 import { buildAppliedSummary } from "./config/display";
 import { logo } from "./assets";
+import { cacheClean, templateList, templateRemove, templateUpdate } from "./commands/template";
 
 function runInstall(packageManager: string, cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -451,4 +452,47 @@ async function init() {
   }
 }
 
-init().catch(console.error);
+async function main() {
+  const t = getLocale();
+  const [,, command, subcommand, ...rest] = process.argv;
+
+  if (command === "template") {
+    switch (subcommand) {
+      case "list":
+        await templateList();
+        break;
+      case "update":
+        await templateUpdate(rest[0]);
+        break;
+      case "remove":
+        if (!rest[0]) {
+          p.log.error(t.cli.template.removeNameRequired);
+          process.exit(1);
+        }
+        await templateRemove(rest[0]);
+        break;
+      default:
+        p.log.error(t.cli.template.unknownSubcommand(subcommand ?? ""));
+        p.log.info(t.cli.template.availableCommands);
+        process.exit(1);
+    }
+    return;
+  }
+
+  if (command === "cache") {
+    switch (subcommand) {
+      case "clean":
+        await cacheClean();
+        break;
+      default:
+        p.log.error(t.cli.cache.unknownSubcommand(subcommand ?? ""));
+        p.log.info(t.cli.cache.availableCommands);
+        process.exit(1);
+    }
+    return;
+  }
+
+  await init();
+}
+
+main().catch(console.error);

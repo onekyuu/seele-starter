@@ -3,8 +3,43 @@ import type { LocaleConfig } from "../types";
 export const en: LocaleConfig = {
   config: {
     templatePathNotExist: (value, type) => `Custom Template "${value}" (${type}) path does not exist`,
+    fetchTemplateFailed: (label, type, error) => `Failed to fetch remote template "${label}" (${type}): ${error}`,
     parseError: (configPath) => `Failed to parse config file (invalid JSON):\n  ${configPath}\n  Using built-in defaults.`,
     invalidFormat: (configPath, issues) => `Config file has invalid format:\n  ${configPath}\n${issues}\n  Using built-in defaults.`,
+  },
+  cli: {
+    template: {
+      removeNameRequired: "Template name is required: seele-starter template remove <name>",
+      unknownSubcommand: (subcommand) => `Unknown subcommand: template ${subcommand}`,
+      availableCommands: "Available commands: seele-starter template list / update [name] / remove <name>",
+      list: {
+        noCachedTemplates: "No cached templates found.",
+        cachedTemplatesTitle: "Cached Templates",
+        source: "Source",
+        cachedAt: "Cached at",
+        localPath: "Local path",
+        unknownTemplate: "Unknown template",
+        path: "Path",
+      },
+      update: {
+        noCachedTemplates: "No cached remote templates.",
+        updated: "Updated:",
+        updateFailed: (label, error) => `Update failed: ${label}\n  ${error}`,
+      },
+      remove: {
+        deleted: "Template cache deleted:",
+        notFound: (targetLabel) => `Template cache not found: "${targetLabel}"`,
+      },
+    },
+    cache: {
+      unknownSubcommand: (subcommand) => `Unknown subcommand: cache ${subcommand}`,
+      availableCommands: "Available commands: seele-starter cache clean",
+      clean: {
+        confirmMessage: "Confirm to clean all remote template cache? This action cannot be undone.",
+        cancelled: "Cancelled",
+        cleaned: "All remote template cache cleaned.",
+      },
+    },
   },
   generator: {
     inspectorNotSupported: "Inspector is not supported for Next.js. Skipping inspector setup.",
