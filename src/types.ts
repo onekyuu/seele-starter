@@ -18,6 +18,7 @@ export enum DataFetchingOption {
 export enum HttpClientOption {
   Fetch = "fetch",
   Axios = "axios",
+  None = "none",
 }
 
 export enum CSSOption {

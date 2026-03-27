@@ -5,6 +5,36 @@ export interface LocaleConfig {
     parseError: (configPath: string) => string;
     invalidFormat: (configPath: string, issues: string) => string;
   };
+  tempTemplate: {
+    selectSource: (context: string) => string;
+    remote: string;
+    local: string;
+    localPath: {
+      message: string;
+      placeholder: string;
+      emptyError: string;
+    };
+    remoteUrl: {
+      message: string;
+      placeholder: string;
+      emptyError: string;
+      invalidError: string;
+    };
+    remoteRef: {
+      message: string;
+      placeholder: string;
+    };
+    cloning: (url: string) => string;
+    cloneSuccess: string;
+    cloneFailed: (url: string) => string;
+    nextAction: {
+      message: string;
+      skip: string;
+      cancel: string;
+    };
+    pathNotExist: (path: string) => string;
+    cancelled: string;
+  };
   cli: {
     template: {
       removeNameRequired: string;
@@ -111,6 +141,7 @@ interface HttpClient {
   message: string;
   fetch: SelectOption;
   axios: SelectOption;
+  none: SelectOption;
 }
 
 interface CSS {

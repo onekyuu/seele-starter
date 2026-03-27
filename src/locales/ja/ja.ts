@@ -7,6 +7,36 @@ export const ja: LocaleConfig = {
     parseError: (configPath) => `設定ファイルの解析に失敗しました（JSON形式エラー）：\n  ${configPath}\n  組み込みのデフォルト設定を使用します。`,
     invalidFormat: (configPath, issues) => `設定ファイルの形式が正しくありません：\n  ${configPath}\n${issues}\n  組み込みのデフォルト設定を使用します。`,
   },
+  tempTemplate: {
+    selectSource: (context) => `${context} テンプレートのソースタイプを選択してください：`,
+    remote: "リモート Git リポジトリ",
+    local: "ローカルパス",
+    localPath: {
+      message: "ローカルtemplateのパスを入力してください：",
+      placeholder: "例：./my-template または ~/templates/my-template",
+      emptyError: "パスは空にできません",
+    },
+    remoteUrl: {
+      message: "リモート Git リポジトリの URL を入力してください：",
+      placeholder: "https://github.com/my-org/my-template.git",
+      emptyError: "URL は空にできません",
+      invalidError: "有効な URL を入力してください",
+    },
+    remoteRef: {
+      message: "Git リポジトリのブランチまたはタグを入力してください（空欄の場合は main）：",
+      placeholder: "例：main または v1.0.0",
+    },
+    cloning: (url) => `リモートtemplateをクローンしています... ${url}`,
+    cloneSuccess: "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
+    cloneFailed: (url) => `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
+    nextAction: {
+      message: "次のアクションを選択してください：",
+      skip: "このtemplateをスキップして、プロジェクトの创建を続行",
+      cancel: "プロジェクト作成をキャンセル",
+    },
+    pathNotExist: (path) => `パスが存在しません：${path}`,
+    cancelled: "プロジェクト作成がキャンセルされました",
+  },
   cli: {
     template: {
       removeNameRequired: "削除するテンプレート名を指定してください：seele-starter template remove <name>",
@@ -88,6 +118,9 @@ export const ja: LocaleConfig = {
     axios: {
       label: "Axios",
       hint: "機能が強力で、インターセプターと進捗監視をサポートしています。",
+    },
+    none: {
+      label: "（手動設定）を使用しない",
     },
   },
   css: {

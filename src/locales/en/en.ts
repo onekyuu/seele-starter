@@ -7,6 +7,36 @@ export const en: LocaleConfig = {
     parseError: (configPath) => `Failed to parse config file (invalid JSON):\n  ${configPath}\n  Using built-in defaults.`,
     invalidFormat: (configPath, issues) => `Config file has invalid format:\n  ${configPath}\n${issues}\n  Using built-in defaults.`,
   },
+  tempTemplate: {
+    selectSource: (context) => `Select ${context} template source:`,
+    remote: "Remote Git Repository",
+    local: "Local Path",
+    localPath: {
+      message: "Enter local template path:",
+      placeholder: "e.g. ./my-template or ~/templates/my-template",
+      emptyError: "Path cannot be empty",
+    },
+    remoteUrl: {
+      message: "Enter remote Git repository URL:",
+      placeholder: "https://github.com/my-org/my-template.git",
+      emptyError: "URL cannot be empty",
+      invalidError: "Please enter a valid URL",
+    },
+    remoteRef: {
+      message: "Enter Git branch or tag (leave empty for main):",
+      placeholder: "e.g. main or v1.0.0",
+    },
+    cloning: (url) => `Cloning remote template... ${url}`,
+    cloneSuccess: "Remote template cloned successfully, will be cleaned up after this run",
+    cloneFailed: (url) => `Failed to clone remote template ${url}, please check URL and network connection`,
+    nextAction: {
+      message: "Select next action:",
+      skip: "Skip this template, continue creating project",
+      cancel: "Cancel project creation",
+    },
+    pathNotExist: (path) => `Path does not exist: ${path}`,
+    cancelled: "Project creation cancelled",
+  },
   cli: {
     template: {
       removeNameRequired: "Template name is required: seele-starter template remove <name>",
@@ -88,6 +118,9 @@ export const en: LocaleConfig = {
     axios: {
       label: "Axios",
       hint: "Powerful functionality, supports interceptors and progress monitoring.",
+    },
+    none: {
+      label: "Without (manual configuration)",
     },
   },
   css: {

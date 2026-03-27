@@ -11,6 +11,36 @@ export const zh: LocaleConfig = {
     invalidFormat: (configPath, issues) =>
       `配置文件格式不正确：\n  ${configPath}\n${issues}\n  使用内置默认配置。`,
   },
+  tempTemplate: {
+    selectSource: (context) => `请选择 ${context} 模板的来源类型：`,
+    remote: "远程 Git 仓库",
+    local: "本地路径",
+    localPath: {
+      message: "请输入本地模板路径：",
+      placeholder: "例如：./my-template 或 ~/templates/my-template",
+      emptyError: "路径不能为空",
+    },
+    remoteUrl: {
+      message: "请输入远程 Git 仓库 URL：",
+      placeholder: "https://github.com/my-org/my-template.git",
+      emptyError: "URL 不能为空",
+      invalidError: "请输入有效的 URL",
+    },
+    remoteRef: {
+      message: "请输入 Git 仓库的分支、标签（留空默认 main）",
+      placeholder: "例如：main 或 v1.0.0",
+    },
+    cloning: (url) => `正在克隆远程模板... ${url}`,
+    cloneSuccess: "远程模板克隆成功，本次运行结束后自动清理",
+    cloneFailed: (url) => `远程模板${url}克隆失败，请检查 URL 和网络连接`,
+    nextAction: {
+      message: "请选择下一步操作：",
+      skip: "跳过该模板，继续创建项目",
+      cancel: "取消本次创建",
+    },
+    pathNotExist: (path) => `路径不存在：${path}`,
+    cancelled: "已取消项目创建",
+  },
   cli: {
     template: {
       removeNameRequired: "请提供要删除的模板名称：seele-starter template remove <name>",
@@ -99,6 +129,9 @@ export const zh: LocaleConfig = {
       label: "Axios",
       hint: "功能强大，支持拦截器和进度监控",
     },
+    none: {
+      label: "不使用（手动配置）",
+    } 
   },
   css: {
     message: "选择 CSS 方案",

@@ -12,7 +12,6 @@ import path from "node:path";
 import os from "node:os";
 import fs from "fs-extra";
 import { generate } from "../generator";
-import { en } from "../locales/en/en";
 
 const baseOptions = {
   projectName: "test-project",
