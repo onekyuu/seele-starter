@@ -5,6 +5,14 @@ import { TemplateSource } from "../config/validator";
 import { fetchRemoteTemplate } from "../remote/fetcher";
 import { getLocale } from "../locale";
 
+export async function templateAdd(): Promise<void> {
+  const t = getLocale()
+  const templateCategory = p.select({
+    message: "",
+    options: []
+  })
+}
+
 export async function templateList(): Promise<void> {
   const t = getLocale();
   const entries = await listCacheEntries();

@@ -35,6 +35,10 @@ export enum UILibraryOption {
   None = "none",
 }
 
+export enum AddonOption {
+  None = "none"
+}
+
 export enum OverwriteOption {
   Overwrite = "overwrite",
   Merge = "merge",

@@ -44,7 +44,7 @@ export async function init(): Promise<void> {
   const basic = await promptBasic(t);
   const data = await promptData(t, userConfig);
   const ui = await promptUI(t, userConfig, basic.buildTool);
-  const addons = await promptAddons(userConfig);
+  const addons = await promptAddons(t, userConfig);
   const final = await promptFinal(t, basic.name);
 
   const cleanupState: CleanupState = {

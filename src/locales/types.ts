@@ -103,6 +103,7 @@ export interface LocaleConfig {
   httpClient: HttpClient;
   css: CSS;
   uiLibrary: UILibrary;
+  addons: Addons;
   overwrite: {
     message: string;
     overwrite: string;
@@ -128,6 +129,29 @@ export interface LocaleConfig {
     noName?: string;
     projectNameSpaces?: string;
   };
+  addCustomTemplate: {
+    name: TemplateTextItem;
+    label: TemplateTextItem;
+    sourceType: {
+      message: string;
+      local: string;
+      remote: string;
+    };
+    localPath: TemplateTextItem & { notExistError: (path: string) => string };
+    remoteUrl: TemplateTextItem & { invalidError: string };
+    remoteRef: {
+      message: string;
+      placeholder: string;
+    };
+    remote: {
+      cloning: (url: string) => string;
+      cloneSuccess: string;
+      cloneFailed: (error: string) => string;
+    };
+    saving: string;
+    saveSuccess: string;
+    saveFailed: (error: string) => string;
+  };
 }
 
 interface DataFetching {
@@ -141,6 +165,7 @@ interface HttpClient {
   message: string;
   fetch: SelectOption;
   axios: SelectOption;
+  custom: SelectOption;
   none: SelectOption;
 }
 
@@ -159,10 +184,23 @@ interface UILibrary {
   antd: SelectOption;
   materialUI: SelectOption;
   shadcn: SelectOption;
+  custom: SelectOption;
   none: SelectOption;
+}
+
+interface Addons {
+  message: string;
+  custom: SelectOption,
+  none: SelectOption
 }
 
 interface SelectOption {
   label: string;
   hint?: string;
+}
+
+interface TemplateTextItem {
+  message: string;
+  placeholder: string;
+  emptyError: string;
 }

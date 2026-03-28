@@ -119,6 +119,10 @@ export const en: LocaleConfig = {
       label: "Axios",
       hint: "Powerful functionality, supports interceptors and progress monitoring.",
     },
+    custom: {
+      label: "Custom",
+      hint: "After selection, you can configure other HTTP clients (e.g. custom hook libraries). The configuration will be saved to config.json for future use.",
+    },
     none: {
       label: "Without (manual configuration)",
     },
@@ -150,9 +154,23 @@ export const en: LocaleConfig = {
       label: "shadcn/ui",
       hint: "Tailwind CSS component library based on Radix UI.",
     },
+    custom: {
+      label: "Custom",
+      hint: "After selection, you can configure other UI libraries. The configuration will be saved to config.json for future use.",
+    },
     none: {
       label: "Without (manual configuration)",
     },
+  },
+  addons: {
+    message: "Select Add-ons to include",
+    custom: {
+      label: "Custom Add-on",
+      hint: "After selection, you can configure other add-ons. The configuration will be saved to config.json for future use.",
+    },
+    none: {
+      label: "Without (manual configuration)",
+    }
   },
   overwrite: {
     message: "Target directory is not empty. How do you want to proceed?",
@@ -178,5 +196,46 @@ export const en: LocaleConfig = {
   error: {
     noName: "Project name cannot be empty",
     projectNameSpaces: "Project name cannot contain spaces",
+  },
+  addCustomTemplate: {
+    name: {
+      message: "Enter library identifier (value):",
+      placeholder: "e.g. my-ui-lib",
+      emptyError: "Identifier cannot be empty",
+    },
+    label: {
+      message: "Enter library display name (label):",
+      placeholder: "e.g. My UI Library",
+      emptyError: "Display name cannot be empty",
+    },
+    sourceType: {
+      message: "Select source type:",
+      local: "Local Path",
+      remote: "Remote Git Repository",
+    },
+    localPath: {
+      message: "Enter local template path:",
+      placeholder: "e.g. ./my-template or ~/templates/my-template",
+      emptyError: "Path cannot be empty",
+      notExistError: (path) => `Path does not exist: ${path}`,
+    },
+    remoteUrl: {
+      message: "Enter remote Git repository URL:",
+      placeholder: "e.g. https://github.com/my-org/my-template.git",
+      emptyError: "URL cannot be empty",
+      invalidError: "Please enter a valid URL",
+    },
+    remoteRef: {
+      message: "Enter Git branch or tag (leave empty for main):",
+      placeholder: "e.g. main or v1.0.0",
+    },
+    remote: {
+      cloning: (url) => `Cloning remote template... ${url}`,
+      cloneSuccess: "Remote template cloned successfully, will be cleaned up after this run",
+      cloneFailed: (url) => `Failed to clone remote template ${url}, please check URL and network connection`,
+    },
+    saving: "Saving custom template configuration...",
+    saveSuccess: "Custom template configuration saved successfully!",
+    saveFailed: (error) => `Failed to save custom template configuration: ${error}`,
   },
 };

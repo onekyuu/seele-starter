@@ -6,6 +6,8 @@ import {
 import type { LocaleConfig } from "../../locales/types";
 import type { UserConfig } from "../../config/validator";
 import { mergeHttpClientOptions } from "../../config/merger";
+import { CUSTOM_TEMPLATE_SENTINEL } from "../../constants";
+import { promptAddCustomTemplate } from "./addCustomTemplate";
 
 export interface DataAnswers {
   dataFetching: DataFetchingOption;
@@ -28,13 +30,18 @@ export async function promptData(
       hint: t.httpClient.axios.hint,
     },
     {
+      value: CUSTOM_TEMPLATE_SENTINEL,
+      label: t.httpClient.custom.label,
+      hint: t.httpClient.custom.hint
+    },
+    {
       value: HttpClientOption.None,
       label: t.httpClient.none?.label || "None",
       hint: t.httpClient.none?.hint,
     }
   ];
 
-  const result = await p.group({
+  const data = await p.group({
     dataFetching: () =>
       p.select({
         message: t.dataFetching.message,
@@ -69,8 +76,19 @@ export async function promptData(
     },
   });
 
+  if (data.httpClient === CUSTOM_TEMPLATE_SENTINEL) {
+    const result = await promptAddCustomTemplate(t, "httpClient")
+    if (!result.shouldContinue) {
+      p.cancel(t.messages.cancel)
+      process.exit(0)
+    }
+    const {loadConfig} = await import("../../config/loader")
+    const updatedConfig = await loadConfig()
+    return promptData(t, updatedConfig)
+  }
+
   return {
-    dataFetching: result.dataFetching,
-    httpClient: result.httpClient as HttpClientOption | string,
+    dataFetching: data.dataFetching,
+    httpClient: data.httpClient as HttpClientOption | string,
   };
 }

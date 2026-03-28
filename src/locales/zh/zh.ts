@@ -43,9 +43,11 @@ export const zh: LocaleConfig = {
   },
   cli: {
     template: {
-      removeNameRequired: "请提供要删除的模板名称：seele-starter template remove <name>",
+      removeNameRequired:
+        "请提供要删除的模板名称：seele-starter template remove <name>",
       unknownSubcommand: (subcommand) => `未知子命令：template ${subcommand}`,
-      availableCommands: "可用命令：seele-starter template list / update [name] / remove <name>",
+      availableCommands:
+        "可用命令：seele-starter template list / update [name] / remove <name>",
       list: {
         noCachedTemplates: "暂无已缓存的模板。",
         cachedTemplatesTitle: "已缓存的模板",
@@ -129,9 +131,13 @@ export const zh: LocaleConfig = {
       label: "Axios",
       hint: "功能强大，支持拦截器和进度监控",
     },
+    custom: {
+      label: "自定义",
+      hint: "选择后可配置其他 HTTP 客户端（如自定义 hook 库），配置完成后将保存至 config.json 以供后续使用",
+    },
     none: {
       label: "不使用（手动配置）",
-    } 
+    },
   },
   css: {
     message: "选择 CSS 方案",
@@ -159,6 +165,20 @@ export const zh: LocaleConfig = {
     shadcn: {
       label: "shadcn/ui",
       hint: "基于 Radix UI 的 Tailwind CSS 组件库",
+    },
+    custom: {
+      label: "自定义",
+      hint: "选择后可配置其他 UI 库（如二次封装 UI 库），配置完成后将保存至 config.json 以供后续使用",
+    },
+    none: {
+      label: "不使用（手动配置）",
+    },
+  },
+  addons: {
+    message: "选择要添加的功能",
+    custom: {
+      label: "自定义",
+      hint: "选择后可配置其他功能（如状态管理库、国际化库等），配置完成后将保存至 config.json 以供后续使用",
     },
     none: {
       label: "不使用（手动配置）",
@@ -188,5 +208,46 @@ export const zh: LocaleConfig = {
   error: {
     noName: "项目名称不能为空",
     projectNameSpaces: "项目名称不能包含空格",
+  },
+  addCustomTemplate: {
+    name: {
+      message: "输入库标识符 (value)：",
+      placeholder: "例如：my-ui-lib",
+      emptyError: "标识符不能为空",
+    },
+    label: {
+      message: "输入库的显示名称：",
+      placeholder: "例如：我的 UI 库",
+      emptyError: "显示名称不能为空",
+    },
+    sourceType: {
+      message: "选择来源类型：",
+      local: "本地路径",
+      remote: "远程 Git 仓库",
+    },
+    localPath: {
+      message: "输入本地模板路径：",
+      placeholder: "例如：./my-template 或 ~/templates/my-template",
+      emptyError: "路径不能为空",
+      notExistError: (path) => `路径不存在：${path}`,
+    },
+    remoteUrl: {
+      message: "输入远程 Git 仓库 URL：",
+      placeholder: "https://github.com/my-org/my-template.git",
+      emptyError: "URL 不能为空",
+      invalidError: "请输入有效的 URL",
+    },
+    remoteRef: {
+      message: "输入 Git 分支或标签（留空默认 main）：",
+      placeholder: "例如：main 或 v1.0.0",
+    },
+    remote: {
+      cloning: (url) => `正在克隆远程模板... ${url}`,
+      cloneSuccess: "远程模板克隆成功，本次运行结束后自动清理",
+      cloneFailed: (url) => `远程模板${url}克隆失败，请检查 URL 和网络连接`,
+    },
+    saving: "正在保存自定义模板配置...",
+    saveSuccess: "自定义模板配置保存成功！",
+    saveFailed: (error) => `保存自定义模板配置失败: ${error}`,
   },
 };

@@ -3,6 +3,8 @@ import { CSSOption, UILibraryOption, BuildToolOption } from "../../types";
 import type { LocaleConfig } from "../../locales/types";
 import type { UserConfig } from "../../config/validator";
 import { mergeUIOptions } from "../../config/merger";
+import { CUSTOM_TEMPLATE_SENTINEL } from "../../constants";
+import { promptAddCustomTemplate } from "./addCustomTemplate";
 
 export interface UIAnswers {
   cssOption: CSSOption;
@@ -78,6 +80,11 @@ export async function promptUI(
       hint: t.uiLibrary.shadcn.hint,
     },
     {
+      value: CUSTOM_TEMPLATE_SENTINEL,
+      label: t.uiLibrary.custom.label,
+      hint: t.uiLibrary.custom.hint,
+    },
+    {
       value: UILibraryOption.None,
       label: t.uiLibrary.none.label,
     },
@@ -100,6 +107,17 @@ export async function promptUI(
         initialValue: UILibraryOption.None,
       }),
   });
+
+  if (ui.uiLibrary === CUSTOM_TEMPLATE_SENTINEL) {
+    const result = await promptAddCustomTemplate(t, "ui")
+    if (!result.shouldContinue) {
+      p.cancel(t.messages.cancel)
+      process.exit(0)
+    }
+    const {loadConfig} = await import("../../config/loader")
+    const updateConfig = await loadConfig()
+    return promptUI(t, updateConfig, buildTool)
+  }
 
   let withInspector = false;
   if (buildTool === BuildToolOption.Vite) {

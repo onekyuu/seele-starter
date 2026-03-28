@@ -2,13 +2,18 @@ import type { LocaleConfig } from "../types";
 
 export const ja: LocaleConfig = {
   config: {
-    templatePathNotExist: (value, type) => `カスタムテンプレート "${value}"（${type}）のパスが存在しません`,
-    fetchTemplateFailed: (label, type, error) => `カスタムテンプレート "${label}"（${type}）の取得に失敗しました: ${error}`,
-    parseError: (configPath) => `設定ファイルの解析に失敗しました（JSON形式エラー）：\n  ${configPath}\n  組み込みのデフォルト設定を使用します。`,
-    invalidFormat: (configPath, issues) => `設定ファイルの形式が正しくありません：\n  ${configPath}\n${issues}\n  組み込みのデフォルト設定を使用します。`,
+    templatePathNotExist: (value, type) =>
+      `カスタムテンプレート "${value}"（${type}）のパスが存在しません`,
+    fetchTemplateFailed: (label, type, error) =>
+      `カスタムテンプレート "${label}"（${type}）の取得に失敗しました: ${error}`,
+    parseError: (configPath) =>
+      `設定ファイルの解析に失敗しました（JSON形式エラー）：\n  ${configPath}\n  組み込みのデフォルト設定を使用します。`,
+    invalidFormat: (configPath, issues) =>
+      `設定ファイルの形式が正しくありません：\n  ${configPath}\n${issues}\n  組み込みのデフォルト設定を使用します。`,
   },
   tempTemplate: {
-    selectSource: (context) => `${context} テンプレートのソースタイプを選択してください：`,
+    selectSource: (context) =>
+      `${context} テンプレートのソースタイプを選択してください：`,
     remote: "リモート Git リポジトリ",
     local: "ローカルパス",
     localPath: {
@@ -23,12 +28,15 @@ export const ja: LocaleConfig = {
       invalidError: "有効な URL を入力してください",
     },
     remoteRef: {
-      message: "Git リポジトリのブランチまたはタグを入力してください（空欄の場合は main）：",
+      message:
+        "Git リポジトリのブランチまたはタグを入力してください（空欄の場合は main）：",
       placeholder: "例：main または v1.0.0",
     },
     cloning: (url) => `リモートtemplateをクローンしています... ${url}`,
-    cloneSuccess: "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
-    cloneFailed: (url) => `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
+    cloneSuccess:
+      "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
+    cloneFailed: (url) =>
+      `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
     nextAction: {
       message: "次のアクションを選択してください：",
       skip: "このtemplateをスキップして、プロジェクトの创建を続行",
@@ -39,9 +47,12 @@ export const ja: LocaleConfig = {
   },
   cli: {
     template: {
-      removeNameRequired: "削除するテンプレート名を指定してください：seele-starter template remove <name>",
-      unknownSubcommand: (subcommand) => `未知のサブコマンドです: template ${subcommand}`,
-      availableCommands: "利用可能なコマンド：seele-starter template list / update [name] / remove <name>",
+      removeNameRequired:
+        "削除するテンプレート名を指定してください：seele-starter template remove <name>",
+      unknownSubcommand: (subcommand) =>
+        `未知のサブコマンドです: template ${subcommand}`,
+      availableCommands:
+        "利用可能なコマンド：seele-starter template list / update [name] / remove <name>",
       list: {
         noCachedTemplates: "キャッシュされたテンプレートはありません。",
         cachedTemplatesTitle: "キャッシュされたテンプレート",
@@ -58,25 +69,33 @@ export const ja: LocaleConfig = {
       },
       remove: {
         deleted: "テンプレートキャッシュを削除しました：",
-        notFound: (targetLabel) => `"${targetLabel}" という名前のテンプレートキャッシュが見つかりません。`,
+        notFound: (targetLabel) =>
+          `"${targetLabel}" という名前のテンプレートキャッシュが見つかりません。`,
       },
     },
     cache: {
-      unknownSubcommand: (subcommand) => `未知のサブコマンドです: cache ${subcommand}`,
+      unknownSubcommand: (subcommand) =>
+        `未知のサブコマンドです: cache ${subcommand}`,
       availableCommands: "利用可能なコマンド：seele-starter cache clean",
       clean: {
-        confirmMessage: "すべてのリモートテンプレートキャッシュを削除してもよろしいですか？この操作は元に戻せません。",
+        confirmMessage:
+          "すべてのリモートテンプレートキャッシュを削除してもよろしいですか？この操作は元に戻せません。",
         cancelled: "キャンセルしました",
         cleaned: "すべてのリモートテンプレートキャッシュを削除しました。",
       },
     },
   },
   generator: {
-    inspectorNotSupported: "InspectorはNext.jsをサポートしていません。セットアップをスキップします。",
-    templateNotFound: (type, value) => `テンプレートが見つかりません：${type} "${value}"（組み込みテンプレートもカスタムテンプレートにも存在しません）。`,
-    depConflict: (pkg, from, to) => `依存関係のバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
-    devDepConflict: (pkg, from, to) => `devDependencyのバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
-    scriptConflict: (script, existing) => `スクリプト "${script}" は既に存在します。既存の値 "${existing}" を保持します。`,
+    inspectorNotSupported:
+      "InspectorはNext.jsをサポートしていません。セットアップをスキップします。",
+    templateNotFound: (type, value) =>
+      `テンプレートが見つかりません：${type} "${value}"（組み込みテンプレートもカスタムテンプレートにも存在しません）。`,
+    depConflict: (pkg, from, to) =>
+      `依存関係のバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
+    devDepConflict: (pkg, from, to) =>
+      `devDependencyのバージョン競合 "${pkg}"：現在 "${from}"、partial "${to}"、partialのバージョンを使用します。`,
+    scriptConflict: (script, existing) =>
+      `スクリプト "${script}" は既に存在します。既存の値 "${existing}" を保持します。`,
   },
   projectName: { message: "プロジェクト名:" },
   buildTool: {
@@ -119,6 +138,10 @@ export const ja: LocaleConfig = {
       label: "Axios",
       hint: "機能が強力で、インターセプターと進捗監視をサポートしています。",
     },
+    custom: {
+      label: "カスタムHTTPクライアント",
+      hint: "選択後、他のHTTPクライアント（カスタムフックライブラリなど）を設定できます。設定が完了すると、config.jsonに保存され、将来の使用に利用されます。",
+    },
     none: {
       label: "（手動設定）を使用しない",
     },
@@ -129,9 +152,15 @@ export const ja: LocaleConfig = {
       label: "Tailwind CSS",
       hint: "Atomic CSS、v4 ゼロ設定",
     },
-    sass: { label: "Sass", hint: "変数とネストをサポートするCSSプリプロセッサ" },
+    sass: {
+      label: "Sass",
+      hint: "変数とネストをサポートするCSSプリプロセッサ",
+    },
     less: { label: "Less", hint: "CSSプリプロセッサ、Ant Designテーマに推奨" },
-    none: { label: "ネイティブCSS", hint: "追加依存なし、CSS Custom Properties" },
+    none: {
+      label: "ネイティブCSS",
+      hint: "追加依存なし、CSS Custom Properties",
+    },
     shadcnRequiresTailwind: "shadcn/ui は Tailwind CSS が必要です",
     tailwindEmotionConflict: (uiLib) =>
       `${uiLib} は CSS-in-JS（Emotion）を使用しており、Tailwind の preflight スタイルと競合する可能性があります。${uiLib} のドキュメントで共存設定を確認してください。`,
@@ -149,6 +178,20 @@ export const ja: LocaleConfig = {
     shadcn: {
       label: "shadcn/ui",
       hint: "Radix UIをベースにしたTailwind CSSコンポーネントライブラリ",
+    },
+    custom: {
+      label: "カスタムUIライブラリ",
+      hint: "選択後、他のUIライブラリ（二次封装されたUIライブラリなど）を設定できます。設定が完了すると、config.jsonに保存され、将来の使用に利用されます。",
+    },
+    none: {
+      label: "（手動設定）を使用しない",
+    },
+  },
+  addons: {
+    message: "追加する機能を選択",
+    custom: {
+      label: "カスタム機能",
+      hint: "選択後、他の機能（状態管理ライブラリ、国際化ライブラリなど）を設定できます。設定が完了すると、config.jsonに保存され、将来の使用に利用されます。",
     },
     none: {
       label: "（手動設定）を使用しない",
@@ -179,5 +222,46 @@ export const ja: LocaleConfig = {
   error: {
     noName: "プロジェクト名を入力してください",
     projectNameSpaces: "プロジェクト名にスペースを含めることはできません",
+  },
+  addCustomTemplate: {
+    name: {
+      message: "ライブラリ識別子 (value) を入力してください：",
+      placeholder: "例：my-ui-lib",
+      emptyError: "識別子は空にできません",
+    },
+    label: {
+      message: "ライブラリの表示名を入力してください：",
+      placeholder: "例：私のUIライブラリ",
+      emptyError: "表示名は空にできません",
+    },
+    sourceType: {
+      message: "ソースタイプを選択してください：",
+      local: "ローカルパス",
+      remote: "リモート Git リポジトリ",
+    },
+    localPath: {
+      message: "ローカルtemplateのパスを入力してください：",
+      placeholder: "例：./my-template または ~/templates/my-template",
+      emptyError: "パスは空にできません",
+      notExistError: (path) => `パスが存在しません：${path}`,
+    },
+    remoteUrl: {
+      message: "リモート Git リポジトリの URL を入力してください：",
+      placeholder: "例：https://github.com/my-org/my-template.git",
+      emptyError: "URL は空にできません",
+      invalidError: "有効な URL を入力してください",
+    },
+    remoteRef: {
+      message: "Git ブランチまたはタグを入力してください（空欄の場合は main）：",
+      placeholder: "例：main または v1.0.0",
+    },
+    remote: {
+      cloning: (url) => `リモートtemplateをクローンしています... ${url}`,
+      cloneSuccess: "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
+      cloneFailed: (url) => `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
+    },
+    saving: "カスタムテンプレートの設定を保存しています...",
+    saveSuccess: "カスタムテンプレートの設定が保存されました！",
+    saveFailed: (error) => `カスタムテンプレートの設定の保存に失敗しました: ${error}`,
   },
 };

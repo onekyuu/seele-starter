@@ -12,7 +12,7 @@ const TemplateItemSchema = z.object({
   value: z.string().min(1, "Value cannot be empty"),
   label: z.string().min(1, "Label cannot be empty"),
   hint: z.string().optional(),
-  path: z.string().min(1, "Path cannot be empty"),
+  path: z.string().min(1, "Path cannot be empty").optional(),
   source: SourceSchema.optional(),
   icon: z.string().optional(),
   docs: z.string().optional(),

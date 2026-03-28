@@ -1,7 +1,7 @@
 import path from "node:path";
 import os from "node:os";
 import fs from "fs-extra";
-import { ConfigSchema, TemplateSource, type UserConfig } from "./validator";
+import { ConfigSchema, TemplateItem, TemplateSource, type UserConfig } from "./validator";
 import * as p from "@clack/prompts";
 import { getLocale } from "../locale";
 import { fetchRemoteTemplate } from "../remote/fetcher";
@@ -14,6 +14,8 @@ const EMPYT_CONFIG: UserConfig = {
     addons: [],
   },
 };
+
+export type TemplateType = "ui" | "httpClient" | "addons"
 
 function expandTilde(filePath: string): string {
   if (filePath.startsWith("~/") || filePath === "~") {
@@ -93,4 +95,45 @@ export async function loadConfig(): Promise<UserConfig> {
   }
 
   return await filterValidTemplate(result.data);
+}
+
+export async function saveCustomTemplateToConfig(type: TemplateType, item: TemplateItem){
+  const configPath = path.join(os.homedir(), ".seele-starter", "config.json")
+  let config: UserConfig
+  if (await fs.pathExists(configPath)) {
+    try {
+      const raw = await fs.readJSON(configPath)
+      const result = ConfigSchema.safeParse(raw)
+      if (result.success) {
+        config = result.data
+
+      } else {
+        config = getEmptyConfig()
+      }
+    } catch {
+      config = getEmptyConfig()
+    }
+  } else {
+    config = getEmptyConfig()
+  }
+  
+  const existingList = config.customTemplates[type] || []
+  if (existingList.some((existing) => existing.value === item.value)) {
+    throw new Error(`Template with value "${item.value}" already exists`)
+  }
+
+  config.customTemplates[type] = [...existingList, item]
+  await fs.ensureDir(path.dirname(configPath))
+  await fs.writeJson(configPath, config, {spaces: 2})
+}
+
+function getEmptyConfig(): UserConfig {
+  return {
+    version: "1.0.0",
+    customTemplates: {
+      ui: [],
+      httpClient: [],
+      addons: []
+    }
+  }
 }
