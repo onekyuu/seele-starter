@@ -37,7 +37,7 @@ yarn dlx seele-starter
 | 数据请求 | Selecting a Data Request Solution | TanStack Query / SWR / 不使用 | TanStack Query |
 | HTTP 客户端 | Select HTTP client | Fetch / Axios | Fetch |
 | CSS 方案 | Select CSS Solution | Tailwind CSS / Sass / Less / 原生 CSS | Tailwind CSS |
-| UI 库 | Select UI Library | Ant Design / Material-UI / shadcn/ui / 不使用 | 不使用 |
+| UI 库 | Select UI Library | Ant Design / Material-UI / shadcn/ui / **自定义** / 不使用 | 不使用 |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes（仅 Vite）|
 | 安装依赖 | Install dependencies after generation? | Yes / No | Yes |
 
@@ -70,6 +70,7 @@ yarn dlx seele-starter
 | Ant Design | ✅ | ✅ | — |
 | Material-UI | ✅ | ✅ | — |
 | shadcn/ui | ✅ | ✅ | Tailwind CSS |
+| **自定义** | ✅ | ✅ | 通过配置文件或 TUI |
 | 不使用 | ✅ | ✅ | — |
 
 ### 数据请求
@@ -86,3 +87,45 @@ yarn dlx seele-starter
 |------------|------|---------|
 | Fetch | ✅ | ✅ |
 | Axios | ✅ | ✅ |
+| **自定义** | ✅ | ✅ |
+
+---
+
+## 自定义模板
+
+你可以通过以下方式添加自己的模板（UI 库、HTTP 客户端、插件）：
+
+- **通过 TUI**：在交互式提示中选择 **自定义** 选项添加模板
+- **通过配置文件**：手动编辑 `~/.seele-starter/config.json`
+
+### 快速示例
+
+```json
+{
+  "version": "1.0.0",
+  "customTemplates": {
+    "ui": [
+      {
+        "value": "my-ui",
+        "label": "我的 UI 库",
+        "path": "~/templates/my-ui"
+      }
+    ]
+  }
+}
+```
+
+### 功能特性
+
+| 功能 | 说明 |
+|------|------|
+| **本地路径** | 使用 `path` 字段指定本地模板目录 |
+| **远程 Git** | 使用 `source` 字段从 Git 仓库获取模板（缓存至 `~/.seele-starter/cache/`） |
+| **优先级** | 使用 `priority` 字段控制显示顺序 |
+| **图标** | 使用 `icon` 字段（emoji 或 unicode 符号）进行视觉标识 |
+
+### 了解更多
+
+完整的配置文档（模板结构、合并规则、CLI 命令），请参阅：
+
+- [中文](./config/README.zh.md)

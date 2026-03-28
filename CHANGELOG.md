@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- **TUI custom template**: Users can now add custom templates (UI libraries, HTTP clients, addons) directly from the TUI when prompted
+  - Select "Custom" option → enter template details → template is cloned to `~/.seele-starter/cache/` and config saved to `~/.seele-starter/config.json`
+  - Works for UI library, HTTP client, and addon selections
 - **Remote template support**: Custom templates can now be fetched from git repositories via `source` field in `seele.config.json`
 - **CLI commands**:
   - `seele-starter template list` — list cached remote templates

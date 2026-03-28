@@ -37,7 +37,7 @@ yarn dlx seele-starter
 | データリクエスト | Selecting a Data Request Solution | TanStack Query / SWR / なし | TanStack Query |
 | HTTP クライアント | Select HTTP client | Fetch / Axios | Fetch |
 | CSS スキーム | Select CSS Solution | Tailwind CSS / Sass / Less / ネイティブ CSS | Tailwind CSS |
-| UI ライブラリ | Select UI Library | Ant Design / Material-UI / shadcn/ui / なし | なし |
+| UI ライブラリ | Select UI Library | Ant Design / Material-UI / shadcn/ui / **カスタム** / なし | なし |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes（Vite のみ）|
 | 依存関係のインストール | Install dependencies after generation? | Yes / No | Yes |
 
@@ -70,6 +70,7 @@ yarn dlx seele-starter
 | Ant Design | ✅ | ✅ | — |
 | Material-UI | ✅ | ✅ | — |
 | shadcn/ui | ✅ | ✅ | Tailwind CSS |
+| **カスタム** | ✅ | ✅ | 設定ファイルまたは TUI |
 | なし | ✅ | ✅ | — |
 
 ### データリクエスト
@@ -86,3 +87,45 @@ yarn dlx seele-starter
 |-----------------|------|---------|
 | Fetch | ✅ | ✅ |
 | Axios | ✅ | ✅ |
+| **カスタム** | ✅ | ✅ |
+
+---
+
+## カスタムテンプレート
+
+独自のテンプレート（UI ライブラリ、HTTP クライアント、アドオン）を CLI に追加できます：
+
+- **TUI 経由**：インタラクティブなプロンプトで **カスタム** オプションを選択してテンプレートを追加
+- **設定ファイル経由**：`~/.seele-starter/config.json` を手動で編集
+
+### クイック例
+
+```json
+{
+  "version": "1.0.0",
+  "customTemplates": {
+    "ui": [
+      {
+        "value": "my-ui",
+        "label": "マイ UI ライブラリ",
+        "path": "~/templates/my-ui"
+      }
+    ]
+  }
+}
+```
+
+### 機能特徴
+
+| 機能 | 説明 |
+|------|------|
+| **ローカルパス** | `path` フィールドでローカルテンプレートディレクトリを指定 |
+| **リモート Git** | `source` フィールドで Git リポジトリからテンプレートを取得（`~/.seele-starter/cache/` にキャッシュ） |
+| **優先度** | `priority` フィールドで表示順序を制御 |
+| **アイコン** | `icon` フィールド（emoji または unicode シンボル）で視覚的に識別 |
+
+### 詳しく見る
+
+完全な設定ドキュメント（テンプレート構造、マージルール、CLI コマンド）は以下を参照：
+
+- [日本語](./config/README.ja.md)

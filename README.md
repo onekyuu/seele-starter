@@ -37,7 +37,7 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | Data fetching | Selecting a Data Request Solution | TanStack Query / SWR / None | TanStack Query |
 | HTTP client | Select HTTP client | Fetch / Axios | Fetch |
 | CSS solution | Select CSS Solution | Tailwind CSS / Sass / Less / Plain CSS | Tailwind CSS |
-| UI library | Select UI Library | Ant Design / Material-UI / shadcn/ui / None | None |
+| UI library | Select UI Library | Ant Design / Material-UI / shadcn/ui / **Custom** / None | None |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes (Vite only) |
 | Install deps | Install dependencies after generation? | Yes / No | Yes |
 
@@ -70,6 +70,7 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | Ant Design | ✅ | ✅ | — |
 | Material-UI | ✅ | ✅ | — |
 | shadcn/ui | ✅ | ✅ | Tailwind CSS |
+| **Custom** | ✅ | ✅ | Via config or TUI |
 | None | ✅ | ✅ | — |
 
 ### Data Fetching
@@ -86,3 +87,45 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 |-------------|------|---------|
 | Fetch | ✅ | ✅ |
 | Axios | ✅ | ✅ |
+| **Custom** | ✅ | ✅ |
+
+---
+
+## Custom Templates
+
+You can add your own templates (UI libraries, HTTP clients, addons) to appear in the CLI:
+
+- **Via TUI**: When prompted, select the **Custom** option to add templates interactively
+- **Via Config File**: Edit `~/.seele-starter/config.json` manually
+
+### Quick Example
+
+```json
+{
+  "version": "1.0.0",
+  "customTemplates": {
+    "ui": [
+      {
+        "value": "my-ui",
+        "label": "My UI Library",
+        "path": "~/templates/my-ui"
+      }
+    ]
+  }
+}
+```
+
+### Features
+
+| Feature | Description |
+|---------|-------------|
+| **Local path** | Use `path` field with local template directory |
+| **Remote git** | Use `source` field to fetch from git repositories (cached at `~/.seele-starter/cache/`) |
+| **Priority** | Use `priority` field to control display order |
+| **Icons** | Use `icon` field (emoji or unicode) for visual identification |
+
+### Learn More
+
+For complete configuration documentation (template structure, merge rules, CLI commands), see:
+
+- [English](./docs/config/README.md)
