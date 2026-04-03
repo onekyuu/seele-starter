@@ -23,7 +23,7 @@ pnpm dlx seele-starter
 yarn dlx seele-starter
 ```
 
-按照交互式提示完成配置后，脚手架会自动生成项目并（可选）安装依赖。
+按照交互式提示完成配置后，脚手架会自动生成项目、初始化 git 仓库并（可选）安装依赖。
 
 ## CLI 交互选项说明
 
@@ -35,7 +35,7 @@ yarn dlx seele-starter
 | 包管理器 | Select Package Manager | npm / yarn / pnpm | — |
 | TypeScript | Use TypeScript? | Yes / No | Yes |
 | 数据请求 | Selecting a Data Request Solution | TanStack Query / SWR / 不使用 | TanStack Query |
-| HTTP 客户端 | Select HTTP client | Fetch / Axios | Fetch |
+| HTTP 客户端 | Select HTTP client | Fetch / Axios / **自定义** / 不使用 | Fetch |
 | CSS 方案 | Select CSS Solution | Tailwind CSS / Sass / Less / 原生 CSS | Tailwind CSS |
 | UI 库 | Select UI Library | Ant Design / Material-UI / shadcn/ui / **自定义** / 不使用 | 不使用 |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes（仅 Vite）|
@@ -78,7 +78,7 @@ yarn dlx seele-starter
 | 方案 | HTTP 客户端 | Vite | Next.js |
 |------|------------|------|---------|
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
-| SWR | Fetch | ✅ | ✅ |
+| SWR | Fetch / Axios | ✅ | ✅ |
 | 不使用 | — | ✅ | ✅ |
 
 ### HTTP 客户端
@@ -96,6 +96,7 @@ yarn dlx seele-starter
 你可以通过以下方式添加自己的模板（UI 库、HTTP 客户端、插件）：
 
 - **通过 TUI**：在交互式提示中选择 **自定义** 选项添加模板
+- **通过独立命令**：运行 `seele-starter template add` 直接添加模板，无需新建项目
 - **通过配置文件**：手动编辑 `~/.seele-starter/config.json`
 
 ### 快速示例
@@ -129,3 +130,26 @@ yarn dlx seele-starter
 完整的配置文档（模板结构、合并规则、CLI 命令），请参阅：
 
 - [中文](./config/README.zh.md)
+
+---
+
+## CLI 管理命令
+
+除了生成项目外，还提供以下管理命令：
+
+```bash
+# 添加自定义模板到配置
+seele-starter template add
+
+# 列出已缓存的远程模板
+seele-starter template list
+
+# 更新已缓存的远程模板
+seele-starter template update [name]
+
+# 删除已缓存的远程模板
+seele-starter template remove <name>
+
+# 清空所有远程模板缓存
+seele-starter cache clean
+```

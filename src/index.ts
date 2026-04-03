@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 import { init } from "./cli/init";
-import { cacheClean, templateList, templateRemove, templateUpdate } from "./commands/template";
+import {
+  cacheClean,
+  templateAdd,
+  templateList,
+  templateRemove,
+  templateUpdate,
+} from "./commands/template";
 import { getLocale } from "./locale";
 import * as p from "@clack/prompts";
 
@@ -12,6 +18,9 @@ async function main(): Promise<void> {
     switch (subcommand) {
       case "list":
         await templateList();
+        break;
+      case "add":
+        await templateAdd();
         break;
       case "update":
         await templateUpdate(rest[0]);

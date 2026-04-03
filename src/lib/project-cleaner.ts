@@ -43,20 +43,28 @@ export async function cleanupTSOrJSFiles(dir: string, useTS: boolean) {
   }
 }
 
-export async function cleanupFrameworkFiles(dir: string, buildTool: string, cssOption?: CSSOption, uiLibrary?: UILibraryOption | string) {
+export async function cleanupFrameworkFiles(
+  dir: string,
+  buildTool: string,
+  cssOption?: CSSOption,
+  uiLibrary?: UILibraryOption | string,
+) {
   if (buildTool === BuildToolOption.Vite) {
-    if (uiLibrary !== UILibraryOption.AntD) {
-      const appDir = path.join(dir, "src/app");
-      if (await fs.pathExists(appDir)) {
-        await fs.rm(appDir, { recursive: true, force: true });
-      }
-      const antdRegistry = path.join(dir, "src/AntdRegistry.tsx");
-      const antdRegistryJs = path.join(dir, "src/AntdRegistry.jsx");
-      if (await fs.pathExists(antdRegistry))
-        await fs.rm(antdRegistry, { force: true });
-      if (await fs.pathExists(antdRegistryJs))
-        await fs.rm(antdRegistryJs, { force: true });
+    // Remove src/app/ for all Vite projects — this is the Next.js App Router
+    // directory and has no meaning in a Vite project.  AntdRegistry lives
+    // inside src/app/ in the module template and is only needed for Next.js
+    // SSR style flushing; Vite projects use ConfigProvider directly.
+    const appDir = path.join(dir, "src/app");
+    if (await fs.pathExists(appDir)) {
+      await fs.rm(appDir, { recursive: true, force: true });
     }
+    // Belt-and-suspenders: remove any AntdRegistry that landed at src/ root
+    const antdRegistry = path.join(dir, "src/AntdRegistry.tsx");
+    const antdRegistryJs = path.join(dir, "src/AntdRegistry.jsx");
+    if (await fs.pathExists(antdRegistry))
+      await fs.rm(antdRegistry, { force: true });
+    if (await fs.pathExists(antdRegistryJs))
+      await fs.rm(antdRegistryJs, { force: true });
     if (cssOption === CSSOption.TailwindCSS) {
       const postcssConfig = path.join(dir, "postcss.config.mjs");
       if (await fs.pathExists(postcssConfig)) {
@@ -85,7 +93,8 @@ export async function cleanupFrameworkFiles(dir: string, buildTool: string, cssO
       let modified = false;
       if (pkg.devDependencies?.["@tailwindcss/vite"]) {
         delete pkg.devDependencies["@tailwindcss/vite"];
-        pkg.devDependencies["@tailwindcss/postcss"] = VERSIONS.css.tailwindcssPostcss;
+        pkg.devDependencies["@tailwindcss/postcss"] =
+          VERSIONS.css.tailwindcssPostcss;
         modified = true;
       }
       if (modified) {

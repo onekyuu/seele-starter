@@ -52,7 +52,7 @@ export const ja: LocaleConfig = {
       unknownSubcommand: (subcommand) =>
         `未知のサブコマンドです: template ${subcommand}`,
       availableCommands:
-        "利用可能なコマンド：seele-starter template list / update [name] / remove <name>",
+        "利用可能なコマンド：seele-starter template list / add / update [name] / remove <name>",
       list: {
         noCachedTemplates: "キャッシュされたテンプレートはありません。",
         cachedTemplatesTitle: "キャッシュされたテンプレート",
@@ -71,6 +71,14 @@ export const ja: LocaleConfig = {
         deleted: "テンプレートキャッシュを削除しました：",
         notFound: (targetLabel) =>
           `"${targetLabel}" という名前のテンプレートキャッシュが見つかりません。`,
+      },
+      add: {
+        selectCategory: "追加するテンプレートのカテゴリを選択してください：",
+        ui: "UIライブラリ",
+        httpClient: "HTTPクライアント",
+        addons: "アドオン",
+        success: "テンプレートを追加しました！",
+        cancelled: "操作がキャンセルされました",
       },
     },
     cache: {
@@ -218,6 +226,11 @@ export const ja: LocaleConfig = {
     generating: "プロジェクトを生成しています...",
     finished: "プロジェクトの生成が完了しました！",
     summary: "📦 設定内容",
+    appliedTemplates: "適用されたテンプレート：",
+    noTemplatesApplied: "適用されたテンプレートはありません。",
+    gitInitialized: "Gitリポジトリを初期化しました。",
+    gitInitFailed:
+      "Gitリポジトリの初期化に失敗しました。手動で 'git init' を実行してください。",
   },
   error: {
     noName: "プロジェクト名を入力してください",
@@ -252,16 +265,20 @@ export const ja: LocaleConfig = {
       invalidError: "有効な URL を入力してください",
     },
     remoteRef: {
-      message: "Git ブランチまたはタグを入力してください（空欄の場合は main）：",
+      message:
+        "Git ブランチまたはタグを入力してください（空欄の場合は main）：",
       placeholder: "例：main または v1.0.0",
     },
     remote: {
       cloning: (url) => `リモートtemplateをクローンしています... ${url}`,
-      cloneSuccess: "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
-      cloneFailed: (url) => `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
+      cloneSuccess:
+        "リモートtemplateのクローンが成功しました，本次の実行後に自動的にクリーンアップされます",
+      cloneFailed: (url) =>
+        `リモートtemplateのクローンに失敗しました ${url}，URLとネットワーク接続を確認してください`,
     },
     saving: "カスタムテンプレートの設定を保存しています...",
     saveSuccess: "カスタムテンプレートの設定が保存されました！",
-    saveFailed: (error) => `カスタムテンプレートの設定の保存に失敗しました: ${error}`,
+    saveFailed: (error) =>
+      `カスタムテンプレートの設定の保存に失敗しました: ${error}`,
   },
 };

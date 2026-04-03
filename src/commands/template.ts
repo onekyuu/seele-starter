@@ -4,13 +4,35 @@ import fs from "fs-extra";
 import { TemplateSource } from "../config/validator";
 import { fetchRemoteTemplate } from "../remote/fetcher";
 import { getLocale } from "../locale";
+import type { TemplateType } from "../config/loader";
+import { promptAddCustomTemplate } from "../cli/prompts/addCustomTemplate";
 
 export async function templateAdd(): Promise<void> {
-  const t = getLocale()
-  const templateCategory = p.select({
-    message: "",
-    options: []
-  })
+  const t = getLocale();
+
+  const category = await p.select({
+    message: t.cli.template.add.selectCategory,
+    options: [
+      { value: "ui" as TemplateType, label: t.cli.template.add.ui },
+      {
+        value: "httpClient" as TemplateType,
+        label: t.cli.template.add.httpClient,
+      },
+      { value: "addons" as TemplateType, label: t.cli.template.add.addons },
+    ],
+  });
+
+  if (p.isCancel(category)) {
+    p.cancel(t.cli.template.add.cancelled);
+    return;
+  }
+
+  const result = await promptAddCustomTemplate(t, category as TemplateType);
+  if (result.shouldContinue) {
+    p.log.success(t.cli.template.add.success);
+  } else {
+    p.cancel(t.cli.template.add.cancelled);
+  }
 }
 
 export async function templateList(): Promise<void> {
@@ -24,7 +46,7 @@ export async function templateList(): Promise<void> {
   const lines: string[] = [];
   for (const entry of entries) {
     if (await fs.pathExists(entry.metaPath)) {
-      const meta = await fs.readJSON(entry.metaPath) as {
+      const meta = (await fs.readJSON(entry.metaPath)) as {
         label: string;
         source: TemplateSource;
         cachedAt: string;
@@ -57,7 +79,7 @@ export async function templateUpdate(targetLabel?: string): Promise<void> {
   for (const entry of entries) {
     if (!(await fs.pathExists(entry.metaPath))) continue;
 
-    const meta = await fs.readJSON(entry.metaPath) as {
+    const meta = (await fs.readJSON(entry.metaPath)) as {
       label: string;
       source: TemplateSource;
       cachedAt: string;
@@ -69,7 +91,12 @@ export async function templateUpdate(targetLabel?: string): Promise<void> {
       await fetchRemoteTemplate(meta.source, meta.label, true);
       p.log.success(`${t.cli.template.update.updated}${meta.label}`);
     } catch (error) {
-      p.log.warn(t.cli.template.update.updateFailed(meta.label, (error as Error).message));
+      p.log.warn(
+        t.cli.template.update.updateFailed(
+          meta.label,
+          (error as Error).message,
+        ),
+      );
     }
   }
 }
@@ -80,7 +107,7 @@ export async function templateRemove(targetLabel: string): Promise<void> {
 
   for (const entry of entries) {
     if (!(await fs.pathExists(entry.metaPath))) continue;
-    const meta = await fs.readJSON(entry.metaPath) as { label: string };
+    const meta = (await fs.readJSON(entry.metaPath)) as { label: string };
 
     if (meta.label === targetLabel) {
       await removeCache(entry.key);

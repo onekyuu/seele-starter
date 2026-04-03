@@ -2,10 +2,14 @@ import type { LocaleConfig } from "../types";
 
 export const en: LocaleConfig = {
   config: {
-    templatePathNotExist: (value, type) => `Custom Template "${value}" (${type}) path does not exist`,
-    fetchTemplateFailed: (label, type, error) => `Failed to fetch remote template "${label}" (${type}): ${error}`,
-    parseError: (configPath) => `Failed to parse config file (invalid JSON):\n  ${configPath}\n  Using built-in defaults.`,
-    invalidFormat: (configPath, issues) => `Config file has invalid format:\n  ${configPath}\n${issues}\n  Using built-in defaults.`,
+    templatePathNotExist: (value, type) =>
+      `Custom Template "${value}" (${type}) path does not exist`,
+    fetchTemplateFailed: (label, type, error) =>
+      `Failed to fetch remote template "${label}" (${type}): ${error}`,
+    parseError: (configPath) =>
+      `Failed to parse config file (invalid JSON):\n  ${configPath}\n  Using built-in defaults.`,
+    invalidFormat: (configPath, issues) =>
+      `Config file has invalid format:\n  ${configPath}\n${issues}\n  Using built-in defaults.`,
   },
   tempTemplate: {
     selectSource: (context) => `Select ${context} template source:`,
@@ -27,8 +31,10 @@ export const en: LocaleConfig = {
       placeholder: "e.g. main or v1.0.0",
     },
     cloning: (url) => `Cloning remote template... ${url}`,
-    cloneSuccess: "Remote template cloned successfully, will be cleaned up after this run",
-    cloneFailed: (url) => `Failed to clone remote template ${url}, please check URL and network connection`,
+    cloneSuccess:
+      "Remote template cloned successfully, will be cleaned up after this run",
+    cloneFailed: (url) =>
+      `Failed to clone remote template ${url}, please check URL and network connection`,
     nextAction: {
       message: "Select next action:",
       skip: "Skip this template, continue creating project",
@@ -39,9 +45,12 @@ export const en: LocaleConfig = {
   },
   cli: {
     template: {
-      removeNameRequired: "Template name is required: seele-starter template remove <name>",
-      unknownSubcommand: (subcommand) => `Unknown subcommand: template ${subcommand}`,
-      availableCommands: "Available commands: seele-starter template list / update [name] / remove <name>",
+      removeNameRequired:
+        "Template name is required: seele-starter template remove <name>",
+      unknownSubcommand: (subcommand) =>
+        `Unknown subcommand: template ${subcommand}`,
+      availableCommands:
+        "Available commands: seele-starter template list / add / update [name] / remove <name>",
       list: {
         noCachedTemplates: "No cached templates found.",
         cachedTemplatesTitle: "Cached Templates",
@@ -60,23 +69,38 @@ export const en: LocaleConfig = {
         deleted: "Template cache deleted:",
         notFound: (targetLabel) => `Template cache not found: "${targetLabel}"`,
       },
+      add: {
+        selectCategory: "Select template category to add:",
+        ui: "UI Library",
+        httpClient: "HTTP Client",
+        addons: "Add-ons",
+        success: "Template added successfully!",
+        cancelled: "Operation cancelled",
+      },
     },
     cache: {
-      unknownSubcommand: (subcommand) => `Unknown subcommand: cache ${subcommand}`,
+      unknownSubcommand: (subcommand) =>
+        `Unknown subcommand: cache ${subcommand}`,
       availableCommands: "Available commands: seele-starter cache clean",
       clean: {
-        confirmMessage: "Confirm to clean all remote template cache? This action cannot be undone.",
+        confirmMessage:
+          "Confirm to clean all remote template cache? This action cannot be undone.",
         cancelled: "Cancelled",
         cleaned: "All remote template cache cleaned.",
       },
     },
   },
   generator: {
-    inspectorNotSupported: "Inspector is not supported for Next.js. Skipping inspector setup.",
-    templateNotFound: (type, value) => `Template for ${type} "${value}" not found in built-in or custom templates.`,
-    depConflict: (pkg, from, to) => `Dependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
-    devDepConflict: (pkg, from, to) => `DevDependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
-    scriptConflict: (script, existing) => `Script conflict for "${script}": keeping existing value "${existing}".`,
+    inspectorNotSupported:
+      "Inspector is not supported for Next.js. Skipping inspector setup.",
+    templateNotFound: (type, value) =>
+      `Template for ${type} "${value}" not found in built-in or custom templates.`,
+    depConflict: (pkg, from, to) =>
+      `Dependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
+    devDepConflict: (pkg, from, to) =>
+      `DevDependency version conflict for "${pkg}": target has "${from}", partial has "${to}". Using partial version.`,
+    scriptConflict: (script, existing) =>
+      `Script conflict for "${script}": keeping existing value "${existing}".`,
   },
   projectName: { message: "Project Name:" },
   buildTool: {
@@ -133,9 +157,18 @@ export const en: LocaleConfig = {
       label: "Tailwind CSS",
       hint: "Atomic CSS, v4 Zero Configuration",
     },
-    sass: { label: "Sass", hint: "CSS preprocessor with variables and nesting" },
-    less: { label: "Less", hint: "CSS preprocessor, recommended for Ant Design theming" },
-    none: { label: "Plain CSS", hint: "No extra dependencies, CSS Custom Properties" },
+    sass: {
+      label: "Sass",
+      hint: "CSS preprocessor with variables and nesting",
+    },
+    less: {
+      label: "Less",
+      hint: "CSS preprocessor, recommended for Ant Design theming",
+    },
+    none: {
+      label: "Plain CSS",
+      hint: "No extra dependencies, CSS Custom Properties",
+    },
     shadcnRequiresTailwind: "shadcn/ui requires Tailwind CSS",
     tailwindEmotionConflict: (uiLib) =>
       `${uiLib} uses CSS-in-JS (Emotion), which may conflict with Tailwind's preflight styles. Check the ${uiLib} docs for co-existence configuration.`,
@@ -170,7 +203,7 @@ export const en: LocaleConfig = {
     },
     none: {
       label: "Without (manual configuration)",
-    }
+    },
   },
   overwrite: {
     message: "Target directory is not empty. How do you want to proceed?",
@@ -192,6 +225,11 @@ export const en: LocaleConfig = {
     generating: "Generating project...",
     finished: "Project generated!",
     summary: "📦 Configuration Summary",
+    appliedTemplates: "Applied templates:",
+    noTemplatesApplied: "No templates applied.",
+    gitInitialized: "Git repository initialized.",
+    gitInitFailed:
+      "Failed to initialize git repository. Run 'git init' manually.",
   },
   error: {
     noName: "Project name cannot be empty",
@@ -231,11 +269,14 @@ export const en: LocaleConfig = {
     },
     remote: {
       cloning: (url) => `Cloning remote template... ${url}`,
-      cloneSuccess: "Remote template cloned successfully, will be cleaned up after this run",
-      cloneFailed: (url) => `Failed to clone remote template ${url}, please check URL and network connection`,
+      cloneSuccess:
+        "Remote template cloned successfully, will be cleaned up after this run",
+      cloneFailed: (url) =>
+        `Failed to clone remote template ${url}, please check URL and network connection`,
     },
     saving: "Saving custom template configuration...",
     saveSuccess: "Custom template configuration saved successfully!",
-    saveFailed: (error) => `Failed to save custom template configuration: ${error}`,
+    saveFailed: (error) =>
+      `Failed to save custom template configuration: ${error}`,
   },
 };

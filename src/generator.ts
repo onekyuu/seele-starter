@@ -17,8 +17,16 @@ import { VERSIONS } from "./config/versions";
 import { mergeModule } from "./lib/merge-module";
 import { resolveTemplate } from "./lib/resolve-template";
 import { applyTemplate } from "./lib/apply-template";
-import { generateViteConfig, generateNextConfig } from "./lib/config-writers";
-import { cleanupTSOrJSFiles, cleanupFrameworkFiles } from "./lib/project-cleaner";
+import {
+  generateViteConfig,
+  generateNextConfig,
+  generateNextLayout,
+} from "./lib/config-writers";
+import {
+  cleanupTSOrJSFiles,
+  cleanupFrameworkFiles,
+} from "./lib/project-cleaner";
+import { generateProvidersFile } from "./lib/compose-providers";
 
 export interface GenerateOptions {
   projectName: string;
@@ -34,7 +42,6 @@ export interface GenerateOptions {
   userConfig: UserConfig;
   onTempDirCreated?: (tempDir: string) => void;
 }
-
 
 export async function generate(options: GenerateOptions) {
   const { projectName, buildTool, withInspector } = options;
@@ -66,28 +73,58 @@ export async function generate(options: GenerateOptions) {
     }
 
     if (buildTool === BuildToolOption.Vite) {
-      await generateViteConfig(targetDir, { withInspector, cssOption: options.cssOption });
+      await generateViteConfig(targetDir, {
+        withInspector,
+        cssOption: options.cssOption,
+      });
       if (options.cssOption === CSSOption.TailwindCSS) {
         const pkgPath = path.join(targetDir, "package.json");
         const pkg = await fs.readJSON(pkgPath);
         if (pkg.devDependencies) {
-          pkg.devDependencies["@tailwindcss/vite"] = VERSIONS.css.tailwindcssVite;
-          await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
-        }
-      }
-    } else if (buildTool === BuildToolOption.NextJS) {
-      await generateNextConfig(targetDir, { uiLibrary: options.uiLibrary, cssOption: options.cssOption });
-      if (options.cssOption === CSSOption.TailwindCSS) {
-        const pkgPath = path.join(targetDir, "package.json");
-        const pkg = await fs.readJSON(pkgPath);
-        if (pkg.devDependencies) {
-          pkg.devDependencies["@tailwindcss/postcss"] = VERSIONS.css.tailwindcssPostcss;
+          pkg.devDependencies["@tailwindcss/vite"] =
+            VERSIONS.css.tailwindcssVite;
           await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
         }
       }
     }
 
-    const emotionUILibraries: (UILibraryOption | string)[] = [UILibraryOption.MaterialUI];
+    // Fix shadcn/ui components.json CSS path for Next.js projects.
+    // The module template points to src/index.css (correct for Vite), but
+    // Next.js uses src/app/globals.css.
+    if (
+      buildTool === BuildToolOption.NextJS &&
+      options.uiLibrary === UILibraryOption.Shadcn
+    ) {
+      const componentsJsonPath = path.join(targetDir, "components.json");
+      /* v8 ignore next */
+      if (await fs.pathExists(componentsJsonPath)) {
+        const componentsJson = await fs.readJSON(componentsJsonPath);
+        if (componentsJson.tailwind?.css) {
+          componentsJson.tailwind.css = "src/app/globals.css";
+          await fs.writeJSON(componentsJsonPath, componentsJson, { spaces: 2 });
+        }
+      }
+    }
+
+    if (buildTool === BuildToolOption.NextJS) {
+      await generateNextConfig(targetDir, {
+        uiLibrary: options.uiLibrary,
+        cssOption: options.cssOption,
+      });
+      if (options.cssOption === CSSOption.TailwindCSS) {
+        const pkgPath = path.join(targetDir, "package.json");
+        const pkg = await fs.readJSON(pkgPath);
+        if (pkg.devDependencies) {
+          pkg.devDependencies["@tailwindcss/postcss"] =
+            VERSIONS.css.tailwindcssPostcss;
+          await fs.writeJSON(pkgPath, pkg, { spaces: 2 });
+        }
+      }
+    }
+
+    const emotionUILibraries: (UILibraryOption | string)[] = [
+      UILibraryOption.MaterialUI,
+    ];
     if (
       options.cssOption === CSSOption.TailwindCSS &&
       emotionUILibraries.includes(options.uiLibrary)
@@ -103,8 +140,16 @@ async function buildFromModules(
   options: GenerateOptions,
   t: LocaleConfig,
 ): Promise<string> {
-  const { buildTool, useTS, uiLibrary, dataFetching, httpClient, addons, userConfig, cssOption } =
-    options;
+  const {
+    buildTool,
+    useTS,
+    uiLibrary,
+    dataFetching,
+    httpClient,
+    addons,
+    userConfig,
+    cssOption,
+  } = options;
   const tempDir = path.join(os.tmpdir(), `seele-starter-${randomUUID()}`);
   const baseName = `${buildTool}-${useTS ? "ts" : "js"}`;
   const basePath = path.join(
@@ -168,12 +213,43 @@ async function buildFromModules(
   };
 
   for (const addon of addons) {
-    const addonInfo = resolveTemplate(addon, "addons", userConfig, t.generator.templateNotFound);
-    await applyTemplate(tempDir, addonInfo, addonInfo.type === "custom", messages);
+    const addonInfo = resolveTemplate(
+      addon,
+      "addons",
+      userConfig,
+      t.generator.templateNotFound,
+    );
+    await applyTemplate(
+      tempDir,
+      addonInfo,
+      addonInfo.type === "custom",
+      messages,
+    );
   }
 
   await cleanupTSOrJSFiles(tempDir, useTS);
-  await cleanupFrameworkFiles(tempDir, buildTool, options.cssOption, options.uiLibrary);
+  await cleanupFrameworkFiles(
+    tempDir,
+    buildTool,
+    options.cssOption,
+    options.uiLibrary,
+  );
+
+  // Generate the provider composition file (src/providers.tsx or .jsx).
+  // This always runs — if no providers are needed it emits a passthrough component.
+  // Both the Vite main.tsx and the Next.js layout.tsx import from this file.
+  await generateProvidersFile(tempDir, {
+    buildTool,
+    dataFetching,
+    uiLibrary,
+    useTS,
+  });
+
+  // Generate the Next.js root layout (src/app/layout.tsx or .js).
+  // This replaces whatever layout came from the base template or UI modules.
+  if (buildTool === BuildToolOption.NextJS) {
+    await generateNextLayout(tempDir, { uiLibrary, useTS });
+  }
 
   return tempDir;
 }

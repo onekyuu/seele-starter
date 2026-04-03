@@ -1,7 +1,7 @@
 import path from "node:path";
 import os from "node:os";
 import crypto from "node:crypto";
-import fs from "fs-extra"
+import fs from "fs-extra";
 import { TemplateSource } from "../config/validator";
 
 const CACHE_ROOT = path.join(os.homedir(), ".seele-starter", "cache");
@@ -15,11 +15,13 @@ export function getCacheKey(source: TemplateSource) {
 export function getCachePath(source: TemplateSource): string {
   const key = getCacheKey(source);
   const baseDir = path.join(CACHE_ROOT, key);
-  return source.subdirectory ? path.join(baseDir, source.subdirectory) : baseDir
+  return source.subdirectory
+    ? path.join(baseDir, source.subdirectory)
+    : baseDir;
 }
 
 export async function isCached(source: TemplateSource): Promise<boolean> {
-  const cachePath = getCachePath(source)
+  const cachePath = getCachePath(source);
   if (!(await fs.pathExists(cachePath))) return false;
 
   const entries = await fs.readdir(cachePath);
@@ -30,25 +32,34 @@ export async function ensureCacheRoot(): Promise<void> {
   await fs.ensureDir(CACHE_ROOT);
 }
 
-export async function listCacheEntries(): Promise<Array<{ key: string; path: string , metaPath: string}>> {
+export async function listCacheEntries(): Promise<
+  Array<{ key: string; path: string; metaPath: string }>
+> {
   if (!(await fs.pathExists(CACHE_ROOT))) return [];
 
   const entries = await fs.readdir(CACHE_ROOT);
-  return entries.map(key => ({
-   key,
+  return entries.map((key) => ({
+    key,
     path: path.join(CACHE_ROOT, key),
     metaPath: path.join(CACHE_ROOT, key, ".seele-cache.json"),
-  }))
+  }));
 }
 
-export async function wtiteCacheMeta(source: TemplateSource, label: string): Promise<void> {
-  const key = getCacheKey(source)
+export async function wtiteCacheMeta(
+  source: TemplateSource,
+  label: string,
+): Promise<void> {
+  const key = getCacheKey(source);
   const metaPath = path.join(CACHE_ROOT, key, ".seele-cache.json");
-  await fs.writeJSON(metaPath, {
-  source,
-  label,
-  cacheAt: new Date().toISOString()
-  }, { spaces: 2 })
+  await fs.writeJSON(
+    metaPath,
+    {
+      source,
+      label,
+      cachedAt: new Date().toISOString(),
+    },
+    { spaces: 2 },
+  );
 }
 
 export async function removeCache(key: string): Promise<void> {

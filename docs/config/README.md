@@ -1,5 +1,7 @@
 # Custom Template Configuration Guide
 
+> For a quick overview of all CLI commands, see the [CLI Commands](#cli-commands) section.
+
 This guide is for users who want to integrate **internal team or third-party UI/HTTP libraries** into the `seele-starter` CLI workflow. By creating a local configuration file, your own templates will appear in the CLI interactive options.
 
 ---
@@ -129,6 +131,7 @@ Instead of local `path`, you can use `source` to fetch templates from git reposi
 | `subdirectory` | `string` | No | Subdirectory within the repository to use as template |
 
 Remote templates are cached locally after first fetch. Use CLI commands to manage cached templates:
+- `seele-starter template add` — add a new custom template interactively
 - `seele-starter template list` — list cached templates
 - `seele-starter template update [name]` — update cached templates
 - `seele-starter template remove <name>` — remove cached template
@@ -279,6 +282,75 @@ When multiple templates (built-in + custom) are applied simultaneously, file con
 ```
 
 User custom template content overwrites same-path built-in template files.
+
+---
+
+---
+
+## CLI Commands
+
+All template and cache management commands are available without starting a project init:
+
+```bash
+# Add a new custom template to your config interactively
+seele-starter template add
+
+# List all cached remote templates with source and date
+seele-starter template list
+
+# Re-fetch a cached remote template to get the latest version
+seele-starter template update [name]
+
+# Remove a cached remote template
+seele-starter template remove <name>
+
+# Clean all remote template caches at once
+seele-starter cache clean
+```
+
+### `template add` details
+
+`seele-starter template add` opens an interactive prompt to:
+1. Select template category (UI library / HTTP client / Add-on)
+2. Enter a unique identifier (`value`) and display name (`label`)
+3. Choose source type — local path or remote git repository
+4. For remote: enter repository URL and branch/tag
+5. Save the entry to `~/.seele-starter/config.json`
+
+The template will then appear in the relevant selection step the next time you run `npx seele-starter`.
+
+---
+
+## Generated Project: `src/providers.tsx`
+
+Every generated project includes a `src/providers.tsx` (or `.jsx`) file that the generator builds by composing all selected providers. You do not need to wire up providers manually.
+
+**Example — TanStack Query + Ant Design + Vite:**
+
+```tsx
+import type { ReactNode } from 'react'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from '@/lib/query-client'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { ConfigProvider } from 'antd'
+import zhCN from 'antd/locale/zh_CN'
+
+export function Providers({ children }: { children: ReactNode }) {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider locale={zhCN}>
+        {children}
+      </ConfigProvider>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
+  )
+}
+```
+
+**Next.js specifics:**
+- `'use client'` directive is added automatically when client-side providers are present
+- `QueryClient` is created with `useState` (per-request isolation) instead of a module-level singleton
+- For Ant Design + Next.js, `AntdRegistry` is placed in `layout.tsx` (server component) for SSR style flushing; `ConfigProvider` stays in `providers.tsx`
 
 ---
 

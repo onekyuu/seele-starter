@@ -47,7 +47,7 @@ export const zh: LocaleConfig = {
         "请提供要删除的模板名称：seele-starter template remove <name>",
       unknownSubcommand: (subcommand) => `未知子命令：template ${subcommand}`,
       availableCommands:
-        "可用命令：seele-starter template list / update [name] / remove <name>",
+        "可用命令：seele-starter template list / add / update [name] / remove <name>",
       list: {
         noCachedTemplates: "暂无已缓存的模板。",
         cachedTemplatesTitle: "已缓存的模板",
@@ -65,6 +65,14 @@ export const zh: LocaleConfig = {
       remove: {
         deleted: "已删除模板缓存：",
         notFound: (targetLabel) => `未找到名称为 "${targetLabel}" 的模板缓存。`,
+      },
+      add: {
+        selectCategory: "选择要添加的模板类型：",
+        ui: "UI 库",
+        httpClient: "HTTP 客户端",
+        addons: "功能插件",
+        success: "自定义模板添加成功！",
+        cancelled: "操作已取消",
       },
     },
     cache: {
@@ -204,6 +212,10 @@ export const zh: LocaleConfig = {
     generating: "正在生成项目...",
     finished: "项目生成完成！",
     summary: "📦 已配置",
+    appliedTemplates: "已应用的模板：",
+    noTemplatesApplied: "未应用任何模板。",
+    gitInitialized: "Git 仓库初始化完成。",
+    gitInitFailed: "Git 仓库初始化失败，请手动执行 'git init'。",
   },
   error: {
     noName: "项目名称不能为空",

@@ -5,6 +5,7 @@ import { UserConfig } from "../config/validator";
 export interface TemplateInfo {
   type: "builtin" | "custom";
   path: string;
+  url?: string
 }
 
 export function resolveTemplate(
@@ -24,7 +25,7 @@ export function resolveTemplate(
   const customList = userConfig.customTemplates[type] ?? [];
   const custom = customList.find((t) => t.value === value);
   if (custom) {
-    return { type: "custom", path: custom.path };
+    return { type: "custom", path: custom.path ?? "", url: custom.source?.url };
   }
 
   throw new Error(templateNotFound(type, value));

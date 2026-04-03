@@ -17,7 +17,7 @@ export async function promptAddons(
   const customAddons = getCustomAddons(userConfig);
 
   const addon = await p.multiselect({
-    message: "Select custom addons (optional)",
+    message: t.addons.message,
     options: [
       ...customAddons,
       {

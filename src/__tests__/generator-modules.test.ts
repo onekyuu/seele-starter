@@ -157,11 +157,20 @@ describe("Module Merge: deps in package.json", () => {
       path.join(tempDir, "test-project", "next.config.ts"),
       "utf-8",
     );
-    expect(content).toContain("Tailwind CSS v4 configured via src/app/globals.css with @import");
+    expect(content).toContain(
+      "Tailwind CSS v4 configured via src/app/globals.css with @import",
+    );
   }, 30000);
   it("Should contain antd comment in next.config.mjs when uiLibrary is AntD and buildTool is NextJS", async () => {
-    await generate({...baseOptions, buildTool: BuildToolOption.NextJS, uiLibrary: UILibraryOption.AntD });
-    const content = await fs.readFile(path.join(tempDir, "test-project", "next.config.ts"), "utf-8");
+    await generate({
+      ...baseOptions,
+      buildTool: BuildToolOption.NextJS,
+      uiLibrary: UILibraryOption.AntD,
+    });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "next.config.ts"),
+      "utf-8",
+    );
     expect(content).toContain("Ant Design configured via app/layout.tsx");
   }, 30000);
 });
@@ -199,7 +208,9 @@ describe("Module Merge: CSS options", () => {
       path.join(tempDir, "test-project", "package.json"),
     );
     expect(Object.keys(pkg.devDependencies ?? {})).toContain("tailwindcss");
-    expect(Object.keys(pkg.devDependencies ?? {})).toContain("@tailwindcss/vite");
+    expect(Object.keys(pkg.devDependencies ?? {})).toContain(
+      "@tailwindcss/vite",
+    );
   });
   it("Should generate src/app/globals.css with @import tailwindcss when cssOption is TailwindCSS and buildTool is NextJS", async () => {
     await generate({
@@ -208,7 +219,7 @@ describe("Module Merge: CSS options", () => {
       cssOption: CSSOption.TailwindCSS,
     });
     const content = await fs.readFile(
-      path.join(tempDir, "test-project","src", "app", "globals.css"),
+      path.join(tempDir, "test-project", "src", "app", "globals.css"),
       "utf-8",
     );
     expect(content).toContain('@import "tailwindcss"');
@@ -235,7 +246,9 @@ describe("Module Merge: CSS options", () => {
       path.join(tempDir, "test-project", "package.json"),
     );
     expect(Object.keys(pkg.devDependencies ?? {})).toContain("tailwindcss");
-    expect(Object.keys(pkg.devDependencies ?? {})).toContain("@tailwindcss/postcss");
+    expect(Object.keys(pkg.devDependencies ?? {})).toContain(
+      "@tailwindcss/postcss",
+    );
   }, 30000);
 
   it("Should contain sass in devDependencies when cssOption is Sass and buildTool is Vite", async () => {
@@ -316,7 +329,9 @@ describe("Module Merge: file cleanup", () => {
   it("Should NOT generate postcss.config.mjs when buildTool is Vite and cssOption is TailwindCSS", async () => {
     await generate({ ...baseOptions, cssOption: CSSOption.TailwindCSS });
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "postcss.config.mjs")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "postcss.config.mjs"),
+      ),
     ).toBe(false);
   });
   it("Should generate postcss.config.mjs when buildTool is NextJS and cssOption is TailwindCSS", async () => {
@@ -326,7 +341,9 @@ describe("Module Merge: file cleanup", () => {
       cssOption: CSSOption.TailwindCSS,
     });
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "postcss.config.mjs")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "postcss.config.mjs"),
+      ),
     ).toBe(true);
   }, 30000);
   it("Should NOT contain @tailwindcss/vite in package.json when buildTool is NextJS and cssOption is TailwindCSS", async () => {
@@ -354,25 +371,26 @@ describe("Module Merge: file cleanup", () => {
       await fs.pathExists(path.join(tempDir, "test-project", "src", "app")),
     ).toBe(false);
   });
-  it("Should contain src/app directory when buildTool is Vite and uiLibrary is AntD", async () => {
+  it("Should NOT contain src/app directory when buildTool is Vite and uiLibrary is AntD", async () => {
     await generate({ ...baseOptions, uiLibrary: UILibraryOption.AntD });
     expect(
       await fs.pathExists(path.join(tempDir, "test-project", "src", "app")),
-    ).toBe(true);
-    expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "src", "app", "AntdRegistry.tsx")),
-    ).toBe(true);
-  }, 30000);
+    ).toBe(false);
+  });
   it("Should NOT contain src/main.tsx and src/App.tsx when buildTool is NextJS", async () => {
     await generate({ ...baseOptions, buildTool: BuildToolOption.NextJS });
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "src", "main.tsx")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "main.tsx"),
+      ),
     ).toBe(false);
     expect(
       await fs.pathExists(path.join(tempDir, "test-project", "src", "App.tsx")),
     ).toBe(false);
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "src", "index.css")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "index.css"),
+      ),
     ).toBe(false);
   }, 30000);
   it("Should NOT contain src/app directory when buildTool is Vite and uiLibrary is Shadcn", async () => {
@@ -394,10 +412,190 @@ describe("Module Merge: file cleanup", () => {
       await fs.pathExists(path.join(tempDir, "test-project", "src", "App.tsx")),
     ).toBe(false);
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "src", "main.tsx")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "main.tsx"),
+      ),
     ).toBe(false);
     expect(
-      await fs.pathExists(path.join(tempDir, "test-project", "src", "index.css")),
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "index.css"),
+      ),
     ).toBe(false);
+  }, 30000);
+});
+
+describe("Provider Composition: src/providers.tsx", () => {
+  let tempDir: string;
+  beforeEach(async () => {
+    tempDir = path.join(os.tmpdir(), `seele-test-${randomUUID()}`);
+    await fs.ensureDir(tempDir);
+    process.chdir(tempDir);
+  });
+  afterEach(async () => {
+    await fs.rm(tempDir, { recursive: true, force: true });
+  });
+
+  it("Should generate a passthrough providers.tsx when no providers are selected", async () => {
+    await generate(baseOptions);
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("<>{children}</>");
+    expect(content).not.toContain("'use client'");
+  });
+
+  it("Should generate providers.jsx (not .tsx) when useTS is false", async () => {
+    await generate({ ...baseOptions, useTS: false });
+    expect(
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "providers.jsx"),
+      ),
+    ).toBe(true);
+    expect(
+      await fs.pathExists(
+        path.join(tempDir, "test-project", "src", "providers.tsx"),
+      ),
+    ).toBe(false);
+  });
+
+  it("Should include QueryClientProvider without 'use client' for Vite + TanStack", async () => {
+    await generate({
+      ...baseOptions,
+      dataFetching: DataFetchingOption.TanstackQuery,
+    });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("QueryClientProvider");
+    expect(content).toContain("ReactQueryDevtools");
+    // Vite uses a module-level singleton — no useState needed
+    expect(content).not.toContain("'use client'");
+    expect(content).not.toContain("useState");
+    expect(content).toContain("queryClient");
+  });
+
+  it("Should include 'use client' and useState-based QueryClient for Next.js + TanStack", async () => {
+    await generate({
+      ...baseOptions,
+      buildTool: BuildToolOption.NextJS,
+      dataFetching: DataFetchingOption.TanstackQuery,
+    });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("'use client'");
+    expect(content).toContain("useState");
+    expect(content).toContain("QueryClientProvider");
+    expect(content).toContain("ReactQueryDevtools");
+  }, 30000);
+
+  it("Should include SWRConfig for Vite + SWR", async () => {
+    await generate({ ...baseOptions, dataFetching: DataFetchingOption.SWR });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("SWRConfig");
+    expect(content).not.toContain("'use client'");
+  });
+
+  it("Should include 'use client' and SWRConfig for Next.js + SWR", async () => {
+    await generate({
+      ...baseOptions,
+      buildTool: BuildToolOption.NextJS,
+      dataFetching: DataFetchingOption.SWR,
+    });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("'use client'");
+    expect(content).toContain("SWRConfig");
+  }, 30000);
+
+  it("Should include ConfigProvider (without 'use client') for Vite + AntD", async () => {
+    await generate({ ...baseOptions, uiLibrary: UILibraryOption.AntD });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("ConfigProvider");
+    expect(content).not.toContain("'use client'");
+  });
+
+  it("Should include ThemeProvider and CssBaseline for Vite + MUI", async () => {
+    await generate({ ...baseOptions, uiLibrary: UILibraryOption.MaterialUI });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("ThemeProvider");
+    expect(content).toContain("CssBaseline");
+    expect(content).not.toContain("'use client'");
+  });
+
+  it("Should nest QueryClientProvider outside ConfigProvider for Vite + TanStack + AntD", async () => {
+    await generate({
+      ...baseOptions,
+      dataFetching: DataFetchingOption.TanstackQuery,
+      uiLibrary: UILibraryOption.AntD,
+    });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("QueryClientProvider");
+    expect(content).toContain("ConfigProvider");
+    // QueryClientProvider (outermost) must appear before ConfigProvider
+    expect(content.indexOf("QueryClientProvider")).toBeLessThan(
+      content.indexOf("ConfigProvider"),
+    );
+  });
+
+  it("Should generate layout.tsx with Providers import for Next.js", async () => {
+    await generate({ ...baseOptions, buildTool: BuildToolOption.NextJS });
+    const content = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "app", "layout.tsx"),
+      "utf-8",
+    );
+    expect(content).toContain("Providers");
+    expect(content).toContain("@/providers");
+  }, 30000);
+
+  it("Should include AntdRegistry in layout.tsx but ConfigProvider in providers.tsx for Next.js + AntD", async () => {
+    await generate({
+      ...baseOptions,
+      buildTool: BuildToolOption.NextJS,
+      uiLibrary: UILibraryOption.AntD,
+    });
+    const layout = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "app", "layout.tsx"),
+      "utf-8",
+    );
+    expect(layout).toContain("AntdRegistry");
+    expect(layout).toContain("@ant-design/nextjs-registry");
+
+    const providers = await fs.readFile(
+      path.join(tempDir, "test-project", "src", "providers.tsx"),
+      "utf-8",
+    );
+    expect(providers).toContain("ConfigProvider");
+    expect(providers).toContain("'use client'");
+  }, 30000);
+
+  it("Should fix components.json CSS path to src/app/globals.css for Next.js + Shadcn", async () => {
+    await generate({
+      ...baseOptions,
+      buildTool: BuildToolOption.NextJS,
+      cssOption: CSSOption.TailwindCSS,
+      uiLibrary: UILibraryOption.Shadcn,
+    });
+    const componentsJson = await fs.readJSON(
+      path.join(tempDir, "test-project", "components.json"),
+    );
+    expect(componentsJson.tailwind.css).toBe("src/app/globals.css");
   }, 30000);
 });

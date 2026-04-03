@@ -23,7 +23,7 @@ pnpm dlx seele-starter
 yarn dlx seele-starter
 ```
 
-Follow the interactive prompts to complete configuration. The scaffold will generate your project and optionally install dependencies.
+Follow the interactive prompts to complete configuration. The scaffold will generate your project, initialise a git repository, update dependencies to latest, and optionally install them.
 
 ## CLI Options
 
@@ -35,9 +35,10 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 | Package manager | Select Package Manager | npm / yarn / pnpm | — |
 | TypeScript | Use TypeScript? | Yes / No | Yes |
 | Data fetching | Selecting a Data Request Solution | TanStack Query / SWR / None | TanStack Query |
-| HTTP client | Select HTTP client | Fetch / Axios | Fetch |
+| HTTP client | Select HTTP client | Fetch / Axios / **Custom** | Fetch |
 | CSS solution | Select CSS Solution | Tailwind CSS / Sass / Less / Plain CSS | Tailwind CSS |
 | UI library | Select UI Library | Ant Design / Material-UI / shadcn/ui / **Custom** / None | None |
+| Add-ons | Select Add-ons to include | Any configured custom add-ons | — |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes (Vite only) |
 | Install deps | Install dependencies after generation? | Yes / No | Yes |
 
@@ -77,8 +78,8 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 
 | Solution | HTTP Client | Vite | Next.js |
 |---------|------------|------|---------|
-| TanStack Query | Fetch / Axios | ✅ | ✅ |
-| SWR | Fetch | ✅ | ✅ |
+| TanStack Query | Fetch / Axios / Custom | ✅ | ✅ |
+| SWR | Fetch / Axios / Custom | ✅ | ✅ |
 | None | — | ✅ | ✅ |
 
 ### HTTP Client
@@ -91,11 +92,57 @@ Follow the interactive prompts to complete configuration. The scaffold will gene
 
 ---
 
+## Generated Project Structure
+
+Every generated project includes a `src/providers.tsx` (or `.jsx`) file that composes all selected React providers in the correct nesting order:
+
+```
+QueryClientProvider / SWRConfig   ← data-fetching (outermost)
+  └── ConfigProvider / ThemeProvider  ← UI library
+        └── {children}
+```
+
+This means **any combination of data-fetching + UI library works correctly out of the box** — no manual provider wiring required.
+
+For Next.js + Ant Design, `AntdRegistry` is placed at the server-component level in `layout.tsx` for correct SSR style flushing, while `ConfigProvider` lives in the client-side `providers.tsx`.
+
+---
+
+## CLI Commands
+
+Beyond the main `init` flow, `seele-starter` provides management commands:
+
+### Template Commands
+
+```bash
+# Add a custom template to your config
+seele-starter template add
+
+# List all cached remote templates
+seele-starter template list
+
+# Update a cached remote template to latest
+seele-starter template update [name]
+
+# Remove a cached remote template
+seele-starter template remove <name>
+```
+
+### Cache Commands
+
+```bash
+# Clean all cached remote templates
+seele-starter cache clean
+```
+
+---
+
 ## Custom Templates
 
-You can add your own templates (UI libraries, HTTP clients, addons) to appear in the CLI:
+You can add your own templates (UI libraries, HTTP clients, add-ons) to appear in the CLI:
 
-- **Via TUI**: When prompted, select the **Custom** option to add templates interactively
+- **Via TUI during init**: When prompted, select the **Custom** option to add a template interactively
+- **Via standalone command**: Run `seele-starter template add` at any time
 - **Via Config File**: Edit `~/.seele-starter/config.json` manually
 
 ### Quick Example
@@ -119,7 +166,7 @@ You can add your own templates (UI libraries, HTTP clients, addons) to appear in
 
 | Feature | Description |
 |---------|-------------|
-| **Local path** | Use `path` field with local template directory |
+| **Local path** | Use `path` field with a local template directory |
 | **Remote git** | Use `source` field to fetch from git repositories (cached at `~/.seele-starter/cache/`) |
 | **Priority** | Use `priority` field to control display order |
 | **Icons** | Use `icon` field (emoji or unicode) for visual identification |

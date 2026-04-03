@@ -23,7 +23,7 @@ pnpm dlx seele-starter
 yarn dlx seele-starter
 ```
 
-インタラクティブなプロンプトに従って設定を完了すると、プロジェクトが自動生成され、必要に応じて依存関係もインストールされます。
+インタラクティブなプロンプトに従って設定を完了すると、プロジェクトが自動生成され、git リポジトリが初期化され、必要に応じて依存関係もインストールされます。
 
 ## CLI オプション説明
 
@@ -35,9 +35,10 @@ yarn dlx seele-starter
 | パッケージマネージャー | Select Package Manager | npm / yarn / pnpm | — |
 | TypeScript | Use TypeScript? | Yes / No | Yes |
 | データリクエスト | Selecting a Data Request Solution | TanStack Query / SWR / なし | TanStack Query |
-| HTTP クライアント | Select HTTP client | Fetch / Axios | Fetch |
+| HTTP クライアント | Select HTTP client | Fetch / Axios / **カスタム** / なし | Fetch |
 | CSS スキーム | Select CSS Solution | Tailwind CSS / Sass / Less / ネイティブ CSS | Tailwind CSS |
 | UI ライブラリ | Select UI Library | Ant Design / Material-UI / shadcn/ui / **カスタム** / なし | なし |
+| アドオン | Select Add-ons to include | 設定済みカスタムアドオン | — |
 | Inspector | Add Click-to-Component Inspector? | Yes / No | Yes（Vite のみ）|
 | 依存関係のインストール | Install dependencies after generation? | Yes / No | Yes |
 
@@ -78,7 +79,7 @@ yarn dlx seele-starter
 | 方式 | HTTP クライアント | Vite | Next.js |
 |-----|----------------|------|---------|
 | TanStack Query | Fetch / Axios | ✅ | ✅ |
-| SWR | Fetch | ✅ | ✅ |
+| SWR | Fetch / Axios | ✅ | ✅ |
 | なし | — | ✅ | ✅ |
 
 ### HTTP クライアント
@@ -95,7 +96,8 @@ yarn dlx seele-starter
 
 独自のテンプレート（UI ライブラリ、HTTP クライアント、アドオン）を CLI に追加できます：
 
-- **TUI 経由**：インタラクティブなプロンプトで **カスタム** オプションを選択してテンプレートを追加
+- **TUI 経由（init 中）**：インタラクティブなプロンプトで **カスタム** オプションを選択してテンプレートを追加
+- **スタンドアロンコマンド経由**：`seele-starter template add` を実行（新規プロジェクト作成不要）
 - **設定ファイル経由**：`~/.seele-starter/config.json` を手動で編集
 
 ### クイック例
@@ -129,3 +131,26 @@ yarn dlx seele-starter
 完全な設定ドキュメント（テンプレート構造、マージルール、CLI コマンド）は以下を参照：
 
 - [日本語](./config/README.ja.md)
+
+---
+
+## CLI 管理コマンド
+
+プロジェクト生成以外にも、以下の管理コマンドが利用できます：
+
+```bash
+# カスタムテンプレートを設定に追加
+seele-starter template add
+
+# キャッシュ済みリモートテンプレートを一覧表示
+seele-starter template list
+
+# キャッシュ済みリモートテンプレートを更新
+seele-starter template update [name]
+
+# キャッシュ済みリモートテンプレートを削除
+seele-starter template remove <name>
+
+# すべてのリモートテンプレートキャッシュをクリーン
+seele-starter cache clean
+```

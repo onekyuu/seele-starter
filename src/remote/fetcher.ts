@@ -34,7 +34,7 @@ export async function fetchRemoteTemplate(
   spinner.start(`Fetching template ${label}...`);
 
   try {
-    await runGitClone(ref, source.url, cloneDir);
+    await runGitClone(source.url, cloneDir, ref);
 
     await wtiteCacheMeta(source, label);
     spinner.stop(`Template ${label} fetched successfully.`);

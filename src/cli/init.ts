@@ -1,3 +1,5 @@
+import path from "node:path";
+import { existsSync } from "node:fs";
 import * as p from "@clack/prompts";
 import color from "picocolors";
 
@@ -16,8 +18,13 @@ import {
   promptFinal,
 } from "./prompts";
 import { runInstall, runUpdateLatest } from "./install";
-import { setupSignalHandlers, removeSignalHandlers, type CleanupState } from "./signals";
+import {
+  setupSignalHandlers,
+  removeSignalHandlers,
+  type CleanupState,
+} from "./signals";
 import { HttpClientOption } from "../types";
+import { runGit } from "../lib/git";
 
 export async function init(): Promise<void> {
   console.clear();
@@ -68,7 +75,9 @@ export async function init(): Promise<void> {
       ...ui,
       addons: addons.selectedAddons,
       userConfig,
-      onTempDirCreated: (dir) => { cleanupState.tempDir = dir; },
+      onTempDirCreated: (dir) => {
+        cleanupState.tempDir = dir;
+      },
     });
     cleanupState.targetDir = null;
   } finally {
@@ -78,6 +87,19 @@ export async function init(): Promise<void> {
   s.stop(t.messages.finished || "Project generated!");
 
   const projectDir = final.targetDir;
+
+  // Initialize git repository if one does not already exist
+  if (!existsSync(path.join(projectDir, ".git"))) {
+    try {
+      await runGit(["init"], projectDir);
+      p.log.success(t.messages.gitInitialized ?? "Git repository initialized.");
+    } catch {
+      p.log.warn(
+        t.messages.gitInitFailed ??
+          "Failed to initialize git repository. Run 'git init' manually.",
+      );
+    }
+  }
   const updateSpinner = p.spinner();
   updateSpinner.start("Updating dependencies to latest...");
   try {
@@ -94,6 +116,11 @@ export async function init(): Promise<void> {
     dataFetching: data.dataFetching,
     addons: addons.selectedAddons,
     userConfig,
+    messages: {
+      appliedTemplates: t.messages.appliedTemplates ?? "Applied templates:",
+      noTemplatesApplied:
+        t.messages.noTemplatesApplied ?? "No templates applied.",
+    },
   });
 
   if (summary) {

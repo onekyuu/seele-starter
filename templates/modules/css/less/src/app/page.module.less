@@ -1,5 +1,6 @@
 @primary-color: #1d365d;
 @text-color: #4b5563;
+@footer-text: #6b7280;
 @bg-color: #f9fafb;
 
 .container {
@@ -16,27 +17,28 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+
   .title {
     font-size: 2.5rem;
     font-weight: bold;
     color: @primary-color;
-    margin-bottom: 1rem;
+    margin: 0;
   }
-  
+
   .description {
     font-size: 1.125rem;
     color: @text-color;
+    margin: 0;
   }
 }
 
 .footer {
-  width: 100%;
   text-align: center;
-  padding: 1.5rem 0;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  color: #6b7280;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: @footer-text;
 
   strong {
     color: #111827;

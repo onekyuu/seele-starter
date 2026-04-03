@@ -58,6 +58,14 @@ export interface LocaleConfig {
         deleted: string;
         notFound: (targetLabel: string) => string;
       };
+      add: {
+        selectCategory: string;
+        ui: string;
+        httpClient: string;
+        addons: string;
+        success: string;
+        cancelled: string;
+      };
     };
     cache: {
       unknownSubcommand: (subcommand: string) => string;
@@ -124,6 +132,10 @@ export interface LocaleConfig {
     generating?: string;
     finished?: string;
     summary?: string;
+    appliedTemplates?: string;
+    noTemplatesApplied?: string;
+    gitInitialized?: string;
+    gitInitFailed?: string;
   };
   error: {
     noName?: string;
@@ -190,8 +202,8 @@ interface UILibrary {
 
 interface Addons {
   message: string;
-  custom: SelectOption,
-  none: SelectOption
+  custom: SelectOption;
+  none: SelectOption;
 }
 
 interface SelectOption {

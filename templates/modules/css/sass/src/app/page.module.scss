@@ -1,8 +1,13 @@
+$primary: #cc6699;
+$text: #4b5563;
+$footer-text: #6b7280;
+$bg: #f9fafb;
+
 .container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: #f9fafb;
+  background-color: $bg;
 }
 
 .content {
@@ -12,27 +17,28 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+
   .title {
     font-size: 2.5rem;
-    font-weight: bold;
-    color: #cc6699;
-    margin-bottom: 1rem;
+    font-weight: 700;
+    color: $primary;
+    margin: 0;
   }
-  
+
   .description {
     font-size: 1.125rem;
-    color: #4b5563;
+    color: $text;
+    margin: 0;
   }
 }
 
 .footer {
-  width: 100%;
   text-align: center;
-  padding: 1.5rem 0;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  color: #6b7280;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: $footer-text;
 
   strong {
     color: #111827;
