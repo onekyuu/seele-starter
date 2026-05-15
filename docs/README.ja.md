@@ -2,6 +2,11 @@
 
 **[English](../README.md) | [中文](README.zh.md) | 日本語**
 
+[![CI & Publish](https://github.com/onekyuu/seele-starter/actions/workflows/deploy.yml/badge.svg)](https://github.com/onekyuu/seele-starter/actions/workflows/deploy.yml)
+[![npm version](https://img.shields.io/npm/v/seele-starter.svg)](https://www.npmjs.com/package/seele-starter)
+[![npm downloads](https://img.shields.io/npm/dm/seele-starter.svg)](https://www.npmjs.com/package/seele-starter)
+[![license](https://img.shields.io/npm/l/seele-starter.svg)](https://github.com/onekyuu/seele-starter/blob/main/package.json)
+
 ![demo](https://github.com/onekyuu/seele-starter/blob/main/assets/demo.gif?raw=true)
 
 ---
